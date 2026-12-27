@@ -28,18 +28,18 @@ export async function manage(host,view,auth){
   });
   return true;
  }
- const partner=view==='panel';
- desk.innerHTML=title('ROIS TRADE · ADMINISTRACIÓN',partner?'Socios comerciales':'Resumen operativo')+
- `<section class="activity"><div class="bar"><h2>${partner?'Colección del socio':'Subastas privadas'}</h2><button id="reload">Actualizar</button></div><div id="counts" role="status"></div><div id="closing"></div></section><div class="routes">`+
+ if(view==='panel'){const {directory}=await import('./socios.js?v=1');await directory(desk,auth);return true}
+ desk.innerHTML=title('ROIS TRADE · ADMINISTRACIÓN','Resumen operativo')+
+ `<section class="activity"><div class="bar"><h2>Subastas privadas</h2><button id="reload">Actualizar</button></div><div id="counts" role="status"></div><div id="closing"></div></section><div class="routes">`+
  link('subastas','Lotes y pujas','Preparar lotes, publicar ventas o iniciar una prueba.')+
  link('invitaciones','Invitaciones','Generar códigos de 10 dígitos y revisar accesos.')+
- (partner?link('demostracion','Vista previa del socio','Abrir la demostración de seguimiento comercial y comisiones.'):link('inmuebles','Sector inmobiliario','Compartir formularios de compra, venta y proyectos.'))+'</div>';
+ link('panel','Socios comerciales','Registrar socios, crear colecciones y añadir piezas.')+link('inmuebles','Sector inmobiliario','Compartir formularios de compra, venta y proyectos.')+'</div>';
  const btn=desk.querySelector('button'),counts=desk.querySelector('#counts'),closing=desk.querySelector('#closing');
  async function refresh(){
   btn.disabled=true;counts.textContent='Consultando actividad…';closing.replaceChildren();
   try{
    const [sales,inv]=await Promise.all([auth('sales',{op:'read'}),auth('sales',{op:'invitations'})]);
-   if(partner)desk.querySelector('h2').textContent=sales.brand+' Querétaro';
+
    const open=inv.lots.filter(l=>l.ends>inv.now);
    const stats=[[sales.catalog.length,'En catálogo'],[open.filter(l=>l.phase==='live'&&l.starts<=inv.now).length,'Ventas en puja'],[open.filter(l=>l.phase==='practice'&&l.starts<=inv.now).length,'Pruebas activas'],[inv.items.filter(i=>!i.revoked&&i.phase!=='cancelled'&&i.ends>inv.now).length,'Invitaciones vigentes']];
    counts.innerHTML=stats.map(([n,label])=>`<div><b>${n}</b>${label}</div>`).join('');

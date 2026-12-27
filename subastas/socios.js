@@ -1,0 +1,67 @@
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const link=(partner,collection)=>'?'+new URLSearchParams({vista:'subastas',socio:partner,coleccion:collection});
+async function image(file){
+ if(!file.size||file.size>20000000||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('Selecciona una foto JPG, PNG o WebP de hasta 20 MB.');
+ const bitmap=await createImageBitmap(file).catch(()=>{throw Error('No se pudo leer la fotografía.')});
+ try{
+  const c=document.createElement('canvas'),ctx=c.getContext('2d');
+  for(const size of [1600,1200,900]){
+   const scale=Math.min(1,size/Math.max(bitmap.width,bitmap.height));
+   c.width=Math.max(1,Math.round(bitmap.width*scale));c.height=Math.max(1,Math.round(bitmap.height*scale));
+   ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bitmap,0,0,c.width,c.height);
+   const data=c.toDataURL('image/jpeg',0.82);
+   if(data.length<1250000)return data;
+  }
+  throw Error('Selecciona una foto más pequeña.');
+ }finally{bitmap.close()}
+}
+export async function directory(desk,auth){
+ const api=(op,data={})=>auth('sales',{...data,op});
+ const url=new URL(location.href);
+ let pid=url.searchParams.get('socio'),cid=url.searchParams.get('coleccion');
+ const field=(name,label,max,extra='required')=>`<label>${label}<input name="${name}" maxlength="${max}" ${extra}></label>`;
+ const form=(op,title,body,save)=>`<details><summary>${title}</summary><form data-op="${op}">${body}<button>${save}</button><p role="alert"></p></form></details>`;
+ async function render(note=''){
+  const [{partners,collections},{catalog,lots}]=await Promise.all([api('directory'),api('read')]);
+  const partner=partners.find(p=>p.id===pid)||partners[0];pid=partner.id;
+  const list=collections.filter(c=>c.partner===pid),collection=list.find(c=>c.id===cid)||list[0];cid=collection?.id;
+  url.searchParams.set('socio',pid);if(cid)url.searchParams.set('coleccion',cid);else url.searchParams.delete('coleccion');
+  history.replaceState(null,'',url);
+  const pieces=catalog.filter(b=>b.collection===cid),count=lots.filter(l=>(l.detail.collection||'original')===cid&&l.phase==='draft').length;
+  const options=(all,id)=>all.map(o=>`<option value="${esc(o.id)}" ${o.id===id?'selected':''}>${esc(o.name||o.title)}</option>`).join('');
+  desk.innerHTML=`<div class="registry"><p class="tag">DIRECTORIO PRIVADO</p><h1>Socios comerciales</h1>
+  <p role="status">${esc(note)}</p>
+  <section><h2>1. Socio comercial</h2>
+  <label>Socio seleccionado<select id="partner">${options(partners,pid)}</select></label>
+  <p>${esc([partner.contact,partner.email].filter(Boolean).join(' · '))}</p>
+  ${form('partnerAdd','+ Nuevo socio',field('name','Nombre comercial',100)+field('contact','Persona de contacto',100)+field('email','Correo de contacto',254,'type="email" required')+'<p>El registro no crea una cuenta ni envía correos.</p>','Registrar socio')}
+  ${pid==='triumph'?'<a href="?vista=demostracion">Vista previa del socio original →</a>':''}</section>
+  <section><h2>2. Colecciones de ${esc(partner.name)}</h2>
+  ${cid?`<label>Colección seleccionada<select id="collection">${options(list,cid)}</select></label>`:'<p>Crea la primera colección para cargar piezas.</p>'}
+  ${form('collectionAdd','+ Nueva colección',field('name','Nombre de la colección',100),'Crear colección')}</section>
+  ${cid?`<section><h2>3. ${esc(collection.title)}</h2><p>${pieces.length} piezas · ${count} lotes en borrador</p>
+  ${form('pieceAdd','+ Añadir pieza',field('name','Nombre de la pieza',100)+field('reference','Referencia única en la colección',60)+field('year','Año (opcional)',4,'inputmode="numeric" pattern="[0-9]{4}"')+field('location','Ubicación',90)+'<label>Descripción y estado<textarea name="story" required maxlength="1500"></textarea></label><label>Fotografía · JPG, PNG o WebP, hasta 20 MB<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>','Guardar pieza')}
+  ${pieces.length?`<a class="primary" href="${link(pid,cid)}">Organizar subastas privadas →</a><p>Prepara cada lote, define los importes y horarios, publica e invita a los coleccionistas.</p><ul>${pieces.map(b=>'<li>'+esc(b.name)+' · '+esc(b.reference||b.year)+'</li>').join('')}</ul>`:''}</section>`:''}</div>`;
+  const pick=desk.querySelector('#partner'),group=desk.querySelector('#collection');
+  const change=()=>{const q=new URLSearchParams({vista:'panel',socio:pick.value});if(group&&pick.value===pid)q.set('coleccion',group.value);location.search=q};
+  pick.onchange=change;if(group)group.onchange=change;
+  if(!cid)desk.querySelectorAll('details')[1].open=true;
+  else if(!pieces.length)desk.querySelectorAll('details')[2].open=true;
+  desk.querySelectorAll('form').forEach(f=>f.onsubmit=async e=>{
+   e.preventDefault();
+   const op=f.dataset.op,msg=f.querySelector('[role=alert]'),data=Object.fromEntries(new FormData(f));
+   if(f.querySelector('button').disabled)return;
+   desk.querySelectorAll('button,select').forEach(b=>b.disabled=true);msg.textContent='Guardando…';
+   let saved=false;
+   try{
+    if(op==='pieceAdd')data.photo=await image(data.photo);
+    const result=await api(op,{...data,partner:pid,collection:cid});saved=true;
+    if(op==='partnerAdd'){pid=result.id;cid=null}
+    if(op==='collectionAdd')cid=result.id;
+    await render(({partnerAdd:'Socio registrado',collectionAdd:'Colección creada',pieceAdd:'Pieza guardada'})[op]+': '+data.name);
+    desk.scrollIntoView({block:'start'});
+   }catch(err){msg.textContent=saved?'Guardado. Recarga para consultar los cambios.':err.message;desk.querySelectorAll('button,select').forEach(b=>b.disabled=false)}
+  });
+ }
+ await render();
+}

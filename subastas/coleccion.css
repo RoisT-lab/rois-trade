@@ -25,3 +25,4 @@ button:disabled{cursor:default}input[type=checkbox]{accent-color:#94bdff}
 #practice-tools>section{background:linear-gradient(110deg,#172c4b,#0d141f);border:1px solid #40516a;margin-top:20px;border-radius:12px}
 @media(min-width:900px){#practice-tools>section{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}#practice-tools>section>*{grid-column:1}#practice-tools .actions{grid-column:2;grid-row:1/5;margin:auto;padding:0}}
 @media(max-width:520px){header{gap:16px}.actions button{flex:1}article section{padding:16px}dialog{padding:18px}}
+#filter select{display:block;margin:6px 0 16px;width:100%;max-width:540px;padding:12px;background:#0d141f;color:white;border:1px solid #40516a;border-radius:8px;font:inherit;font-size:16px}h1,h3,small{overflow-wrap:anywhere}.cover img{object-fit:contain}

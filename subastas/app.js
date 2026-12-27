@@ -94,7 +94,7 @@ async function open(){
  const admin=role==='admin',view=query.get('vista')||'inicio';
  try{
   if(admin){
-   const {manage}=await import('./gestion.js?v=1');
+   const {manage}=await import('./gestion.js?v=2');
    if(await manage(host,view,auth))return;
    if(view==='contenido'){
     const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=azul';document.head.append(css);
@@ -105,8 +105,8 @@ async function open(){
    if(['resumen','usuarios','membresias','finanzas'].includes(view))return await ops(view);
   }
   if(role==='partner'||(admin&&view==='demostracion'))return await panel();
-  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=azul':'./coleccion.js?v=gestion');
-  await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>go('panel'),id=>go('invitaciones',id),query.get('lote'));
+  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=socios':'./coleccion.js?v=socios');
+  await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>{const q=new URLSearchParams(location.search);q.set('vista','panel');location.search=q},id=>go('invitaciones',id),query.get('lote'));
  }catch(err){host.textContent='No se pudo cargar el panel. '+err.message}
 }
 if(token)auth('session').then(open).catch(()=>{message.textContent='Vuelve a ingresar tu código.'});

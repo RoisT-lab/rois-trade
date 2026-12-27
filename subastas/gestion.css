@@ -18,3 +18,9 @@
 .routes{grid-template-columns:repeat(3,1fr)}
 .route strong{display:block;margin-bottom:6px}.route strong:after{content:'';float:right;width:8px;height:8px;border:solid #91baff;border-width:2px 2px 0 0;transform:rotate(45deg);margin:8px 4px}.route span{color:#b9c5d7}
 @media(max-width:800px){#menu{display:grid;grid-template-columns:repeat(3,1fr)}#menu a,.subnav a{font-size:14px;padding:11px 2px}.subnav a{padding-inline:6px}.routes{grid-template-columns:1fr;gap:10px}#counts{grid-template-columns:1fr 1fr;font-size:13px;gap:12px}#counts b{font-size:25px}.desk h2,.desk strong{font-size:17px}.desk{font-size:14px}.desk h1{margin-bottom:18px}}
+.registry{max-width:850px;margin:auto}.registry section{margin:16px 0}
+.registry label,.registry a,.registry summary,.registry button{display:block;margin-top:14px}
+.registry input,.registry select,.registry textarea{display:block;width:100%;font:inherit;font-size:16px;color:white;background:#091322;border:1px solid #40516a;border-radius:7px;padding:10px;margin-top:5px}
+.registry textarea{min-height:100px}.registry summary,.registry a{cursor:pointer;color:#aaccff;padding:10px 0}
+.registry button,.registry .primary{background:#94bdff;color:#071120;border-radius:7px;padding:12px 16px;width:fit-content;font-weight:650}
+.registry button:hover,.registry .primary:hover{background:#bad4ff}.registry [role=alert]{color:#ffd3a0}.registry [role=status]{color:#aaccff}.registry form{border-top:1px solid #35465e}.registry li{margin:8px 0}

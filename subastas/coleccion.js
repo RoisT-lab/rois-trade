@@ -6,12 +6,13 @@ const minimum=l=>l.top?l.top+l.step:l.opening;
 export function mount(host,token,admin=false,practice=false,guest=false,openPanel,invite){
  const box=document.createElement('div');host.replaceChildren(box);
  const root=box.attachShadow({mode:'open'});
- root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=azul"><main>
+ root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=socios"><main>
  <header><div><small>${practice?'COLECCIONISTA · PRUEBA':'VENTA PRIVADA'}</small><h1>Galería privada</h1></div>
  <div class="actions">${admin?'<button id="panel">Panel privado</button>':''}${practice||guest?'<button id="exit">Salir</button>':''}<button id="refresh">Actualizar</button></div></header>
- <div id="practice-tools"></div><p id="message" role="status">Consultando la colección…</p><div id="gallery"></div>
+ <div id="filter"></div><div id="practice-tools"></div><p id="message" role="status">Consultando la colección…</p><div id="gallery"></div>
  <dialog aria-labelledby="title"></dialog></main>`;
  const el=s=>root.querySelector(s),gallery=el('#gallery'),dialog=el('dialog');
+ const scope=admin?new URLSearchParams(location.search).get('coleccion'):null;
  let data,offset=0,busy=false,serial=0,last='',selected,photoCache=new Map();
  const now=()=>Date.now()+offset;
  const phase=l=>l.phase==='draft'?'Borrador':l.phase==='cancelled'?'Cancelada':now()<l.starts?'Programada':now()>=l.ends?'Cerrada':'En puja';
@@ -35,10 +36,18 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   photoCache.get(key).then(src=>{if(src&&src.startsWith('data:image/'))img.src=src;else img.hidden=true});
  }
  function render(){
-  el('h1').textContent=data.brand+' Querétaro';
+  const current=data.catalog.find(b=>b.collection===scope);
+  el('h1').textContent=admin?(current?.brand||'Subastas privadas'):(data.lots[0]?.detail.brand||data.brand+' Querétaro');
+  if(admin){
+   const collections=new Map(data.catalog.map(b=>[b.collection,b]));
+   el('#filter').innerHTML='<label>Filtrar por socio y colección<select><option value="">Todas las colecciones</option>'+Array.from(collections.values(),b=>`<option value="${esc(b.collection)}">${esc(b.brand)} · ${esc(b.title)}</option>`).join('')+'</select></label>';
+   const select=el('#filter select');select.value=scope||'';
+   select.onchange=()=>{const q=new URLSearchParams({vista:'subastas'});if(select.value){q.set('coleccion',select.value);q.set('socio',collections.get(select.value).partner)}location.search=q};
+  }
   const shared=data.lots.find(l=>l.phase==='practice'&&phase(l)==='En puja');
   if(admin){
    el('#panel').textContent='Gestión del socio';
+   el('#practice-tools').hidden=!!scope&&scope!=='original';
    el('#practice-tools').innerHTML=`<section>
      <small>PRUEBA COMPARTIDA · SIN COBROS</small><h3>${esc(data.practiceName)}</h3>
      <p>Salida $300,000 MXN · Incremento $5,000 MXN. Cada invitado puja con su propio código en la misma sala.</p>
@@ -51,24 +60,25 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
    }else el('#start').onclick=()=>action('startPractice',{name:data.practiceName});
   }
   if(guest&&data.lots[0]?.detail.practice)el('header small').textContent='PRUEBA COMPARTIDA';
-  const items=data.lots.map(l=>({item:l.detail,l}));
-  for(const item of data.catalog)if(!items.some(({l})=>l&&(admin?l.bike===item.bike&&(['En puja','Programada','Borrador'].includes(phase(l))):l.detail.photo===item.bike)))items.push({item});
-  const active=data.lots.filter(l=>phase(l)==='En puja').length;
+  const lots=data.lots.filter(l=>!scope||(l.detail.collection||'original')===scope);
+  const items=lots.map(l=>({item:l.detail,l}));
+  for(const item of data.catalog)if((!scope||item.collection===scope)&&!items.some(({l})=>l&&(admin?l.bike===item.bike&&(['En puja','Programada','Borrador'].includes(phase(l))):l.detail.photo===item.bike)))items.push({item});
+  const active=lots.filter(l=>phase(l)==='En puja').length;
   gallery.innerHTML=`<div class="summary"><h2>Colección privada</h2><span>${active} en puja · Horarios en tu zona local</span></div>
   <p>${guest&&data.lots[0]?.detail.practice?'Estás pujando con otros invitados. Simulación sin pagos ni compromiso de compra.':guest?'Invitación personal. Revisa las condiciones del lote antes de confirmar una oferta.':practice?'Simulación sin cobros. Elige Hacer oferta para pujar con dinero ficticio.':admin?'Prepara los lotes desde el inventario privado. Solo los lotes publicados aceptan ofertas durante el plazo indicado.':'Las piezas en exhibición son ilustrativas. Para pujar, elige un lote abierto y revisa sus condiciones.'}</p><div class="grid"></div>`;
   items.forEach(({item:b,l},i)=>{
    const status=l?phase(l):'Exhibición',open=status==='En puja',scheduled=status==='Programada',draft=status==='Borrador';
    const card=document.createElement('article');
    card.innerHTML=`<div class="cover"><img alt="${esc(b.name)}"><span>${b.practice?"PRUEBA · ":""}${status}</span></div><section>
-   <small>${esc(data.brand.toUpperCase())} &nbsp; / &nbsp; ${esc(b.year)} · ${esc(b.location)}</small>
-   <h3>${esc(b.name)}</h3><p>${esc(b.unit||b.story)}</p>
+   <small>${esc(b.brand||'Triumph Querétaro')} &nbsp; / &nbsp; ${esc([b.title,b.reference,b.year,b.location].filter(Boolean).join(' · '))}</small>
+   <h3>${esc(b.name)}</h3><p>${esc([b.unit,b.story].filter(Boolean).join(' · '))}</p>
    ${l?`<div class="price"><small>${l.top?'MEJOR OFERTA':'SALIDA'}</small><strong>${mx(l.top||l.opening)}</strong>
    <p>${l.total} pujas · Incremento mínimo ${mx(l.step)}</p></div>
    ${open||scheduled?`<b data-time="${l.id}"></b>`:''}
    <p>${scheduled||draft?'Inicio '+date(l.starts)+' · ':''}Cierre ${date(l.ends)}</p>
    ${l.mine?`<p class="mine">Tu oferta ${mx(l.mine)} · ${status==='Cancelada'?'Sin efecto':l.mine===l.top?(status==='Cerrada'?'Mejor oferta al cierre':'Vas en primer lugar'):'Superada'}</p>`:''}
    <details><summary>Condiciones</summary><p>${esc(l.terms)}</p></details>`:''}
-   <div class="actions">${admin?(!l||draft?`<button data-do="edit">${draft?'Editar':'Preparar lote'}</button>${draft?'<button class="gold" data-do="publish">Publicar</button>':''}`:`<button data-do="history">Ver pujas</button>${b.practice?(open?'<button class="gold" data-do="invite">Invitar</button>':''):open||scheduled?'<button data-do="cancel">Cancelar venta</button>':''}`):open&&(!l.mine||l.mine!==l.top)?'<button class="gold" data-do="bid">Hacer oferta</button>':practice&&open?'<button data-do="rival">Simular puja rival</button>':''}</div></section>`;
+   <div class="actions">${admin?(!l||draft?`<button data-do="edit">${draft?'Editar':'Preparar lote'}</button>${draft?'<button class="gold" data-do="publish">Publicar</button>':''}`:`<button data-do="history">Ver pujas</button>${b.practice?(open?'<button class="gold" data-do="invite">Invitar</button>':''):open||scheduled?'<button class="gold" data-do="invite">Invitar</button><button data-do="cancel">Cancelar venta</button>':''}`):open&&(!l.mine||l.mine!==l.top)?'<button class="gold" data-do="bid">Hacer oferta</button>':practice&&open?'<button data-do="rival">Simular puja rival</button>':''}</div></section>`;
    el('.grid').append(card);photo(card.querySelector('img'),b,l);
    card.querySelectorAll('[data-do]').forEach(btn=>btn.onclick=()=>action(btn.dataset.do,b,l));
   });
@@ -80,7 +90,7 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   try{
    const v=await api('read');if(seq!==serial||!box.isConnected||dialog.open)return;
    offset=v.now-Date.now();data=v;
-   const key=JSON.stringify(v.lots.map(l=>[l.id,l.updated,l.top,phase(l)]));
+   const key=JSON.stringify([v.catalog.map(b=>b.bike),v.lots.map(l=>[l.id,l.updated,l.top,phase(l)])]);
    if(force||last!==key){render();last=key}
    if(el('#message').dataset.failed||el('#message').textContent.startsWith('Consultando'))msg('');
    delete el('#message').dataset.failed;
@@ -94,7 +104,7 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   selected=l;
   const titles={startPractice:'Iniciar prueba',stopPractice:'Finalizar prueba',edit:'Preparar lote',publish:'Publicar venta',cancel:'Cancelar venta',history:'Registro de pujas',bid:'Hacer oferta'};
   dialog.innerHTML=`<form><small>${esc(b.name)}</small><h2 id="title">${titles[op]}</h2>
-  ${op==='startPractice'?`<p>El reloj empieza al confirmar. Después podrás generar un código por participante. Las ofertas no generan cargos.</p><label>Duración en minutos<select name="minutes" style="background:#0d141f;color:white;padding:10px;margin-left:10px"><option>15</option><option selected>30</option><option>60</option><option>120</option></select></label>`:op==='stopPractice'?'<p>Se cerrarán las pujas y los códigos dejarán de funcionar. Se conservará el historial de la prueba.</p>':op==='edit'?`<label>Unidad y condición verificadas<input name="unit" maxlength="100" required value="${esc(b.unit)}" placeholder="Referencia, estado y kilometraje"></label>
+  ${op==='startPractice'?`<p>El reloj empieza al confirmar. Después podrás generar un código por participante. Las ofertas no generan cargos.</p><label>Duración en minutos<select name="minutes" style="background:#0d141f;color:white;padding:10px;margin-left:10px"><option>15</option><option selected>30</option><option>60</option><option>120</option></select></label>`:op==='stopPractice'?'<p>Se cerrarán las pujas y los códigos dejarán de funcionar. Se conservará el historial de la prueba.</p>':op==='edit'?`<label>Unidad y condición verificadas<input name="unit" maxlength="100" required value="${esc(b.unit||b.reference)}" placeholder="Referencia y estado de conservación"></label>
   <div class="pair"><label>Salida en MXN<input name="opening" type="number" min="1" max="999999999" required value="${l?.opening||''}"></label><label>Incremento en MXN<input name="step" type="number" min="1" max="999999999" required value="${l?.step||''}"></label></div>
   <label>Inicio · hora local<input name="starts" type="datetime-local" required value="${local(l?.starts)}"></label><label>Cierre · hora local<input name="ends" type="datetime-local" required value="${local(l?.ends)}"></label>
   <label>Condiciones de venta<textarea name="terms" required minlength="10" maxlength="2500" placeholder="Impuestos, entrega, vigencia y adjudicación">${esc(l?.terms)}</textarea></label>`:

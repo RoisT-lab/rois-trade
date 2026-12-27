@@ -25,7 +25,7 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
  async function load(){
   const {lots,items,now}=await api('invitations'),old=el('select').value||selectedLot;
   if(selectedLot&&!lots.some(l=>l.id===selectedLot)){
-   form.hidden=true;status.textContent='La prueba terminó. Vuelve a Subastas para iniciar otra.';
+   form.hidden=true;status.textContent='El lote ya no está disponible. Vuelve a Subastas para consultar el estado.';
   }
   if(selectedLot)lots.splice(0,lots.length,...lots.filter(l=>l.id===selectedLot));
   el('select').innerHTML=lots.map(l=>`<option data-mode="${l.phase}" value="${esc(l.id)}">${l.phase==="practice"?"PRUEBA":"VENTA"} · ${esc(l.title)} · ${esc(l.unit)} · Cierre ${date(l.ends)}</option>`).join('');
