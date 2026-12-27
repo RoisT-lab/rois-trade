@@ -1,0 +1,18 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Sala privada</title><body style="background:#101315;color:white">Abriendo sala…
+<script>
+window.addEventListener('message',async e=>{
+ if(e.source!==parent||e.origin!==location.origin||!e.data.token)return;
+ const token=e.data.token;
+ try{
+ const r=await fetch('https://ljcfedyosstsnodrzcuy.supabase.co/functions/v1/rois-sales/panel',{method:'POST',headers:{'X-Rois':token,'Content-Type':'application/json'},body:JSON.stringify({file:'/'})});
+ if(!r.ok)throw Error();
+ const html=await r.text();
+ const extra='<style>.exhibit .wordmark img,.np-brand-logo .wordmark img{width:100%!important;height:100%!important;inset:0!important;transform:none!important;object-fit:contain;object-position:left center}</style>';
+ const register=()=>navigator.serviceWorker.controller?.postMessage({token});
+ register();
+ navigator.serviceWorker.onmessage=ev=>{if(ev.data==='rois:token')register()};
+ document.open();document.write(html.replace('</head>',extra+'</head>'));document.close();
+ }catch{document.body.textContent='No se pudo abrir la sala. Recarga el panel.'}
+},{once:true});
+parent.postMessage('rois:ready',location.origin);
+</script></body></html>

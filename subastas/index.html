@@ -1,24 +1,19 @@
 <!doctype html>
-<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Subastas privadas | ROIS TRADE</title>
-<link rel="canonical" href="https://roistrade.com/subastas/">
-<link rel="stylesheet" href="/fractional.css?v=20261007-fractional-v1">
-<style>
-.fr-nav{flex-wrap:wrap}.fr-site .fr-card{display:flex;flex-direction:column;align-items:flex-start;gap:20px;height:100%}
-.fr-site .fr-card p{margin:0}.fr-site .fr-card a{margin-top:auto}
-.fr-site .fr-page-hero h1{margin:12px 0 22px}.fr-site .fr-page-hero .fr-lead{max-width:62ch}
-.fr-site .fr-grid-three{align-items:stretch}.fr-site .fr-page-hero{background:linear-gradient(90deg,#080c13 15%,#080c13ad 65%,#080c1355),url(/assets/rois-earth-connections-20260912.png) right center/auto 100% no-repeat}
-</style></head>
-<body class="fr-public">
-<nav class="fr-nav" aria-label="Principal"><a class="fr-logo" href="/"><img src="/assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE"></a><a class="fr-nav-contact" href="/">Volver al inicio</a></nav>
-<main class="fr-site">
-<section class="fr-page-hero"><p class="fr-kicker">COLECCIONISTAS · ACCESO POR INVITACIÓN</p>
-<h1>Subastas <em>privadas</em></h1>
-<p class="fr-lead">Inicia sesión con la cuenta autorizada en el entorno privado de ROIS TRADE. Después, ingresa tu código numérico para ver el lote, consultar la oferta más alta y pujar antes del cierre.</p>
-<a class="fr-button" href="https://rois-inmobiliario-demo.nouord.chatgpt.site/invitacion">Entrar con invitación <span aria-hidden="true">↗</span></a></section>
-<section class="fr-section fr-grid-three" aria-label="Otros accesos">
-<article class="fr-card"><h2>Práctica</h2><p>Prueba el cronómetro y las pujas con un código de práctica. La simulación no genera cobros ni compromisos de compra.</p><a class="fr-text-link" href="https://rois-inmobiliario-demo.nouord.chatgpt.site/puja">Practicar una puja ↗</a></article>
-<article class="fr-card"><h2>Socios</h2><p>Ingresa al panel privado de tu colección con el código de socio.</p><a class="fr-text-link" href="https://rois-inmobiliario-demo.nouord.chatgpt.site/triumph">Abrir panel de socios ↗</a></article>
-<article class="fr-card"><h2>Administración</h2><p>Gestiona los lotes, inicia una subasta de prueba y genera invitaciones individuales para coleccionistas. Solo para administradores autorizados.</p><a class="fr-text-link" href="/administracion/subastas/">Administrar subastas ↗</a></article>
-</section></main><footer class="fr-footer"><div><a href="/contacto.html">Contacto</a><a href="/privacidad.html">Privacidad</a><a href="https://rois-inmobiliario-demo.nouord.chatgpt.site/">Panel inmobiliario ↗</a></div><p>© ROIS TRADE</p></footer></body></html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Subastas privadas · ROIS TRADE</title><link rel="stylesheet" href="/subastas/sala.css">
+<script type="module" src="/subastas/app.js"></script></head>
+<body>
+<header><a href="/"><img src="/assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE"></a>
+<div id="session" hidden><button id="logout">Cerrar sesión</button></div></header>
+<main id="gate">
+<section><p class="tag">ROIS TRADE &nbsp; / &nbsp; VENTAS POR INVITACIÓN</p>
+<h1 id="title">Subastas privadas</h1><p id="hint"></p>
+<nav aria-label="Elegir acceso"><a href="/subastas/">Coleccionistas</a><a href="/puja/">Práctica</a><a href="/subastas/?acceso=socios">Socios</a><a href="/administracion/subastas/">Administración</a></nav>
+</section>
+<form id="form" autocomplete="off"><label for="pin" id="pin-label">Código numérico</label>
+<input type="password" id="pin" inputmode="numeric" autocomplete="off" pattern="[0-9]*" aria-describedby="message">
+<fieldset id="digits" aria-label="Teclado numérico"></fieldset>
+<div id="message" aria-live="polite"></div></form></main>
+<nav id="menu" hidden aria-label="Administración"><a data-tab="subastas" href="/administracion/subastas/">Subastas</a><a data-tab="invitaciones" href="/administracion/subastas/?vista=invitaciones">Invitaciones</a><a data-tab="panel" href="/administracion/subastas/?vista=panel">Panel de socios</a><a data-tab="contenido" href="/administracion/subastas/?vista=contenido">Contenido</a><a data-tab="resumen" href="/administracion/">Administración general</a></nav>
+<div id="workspace" hidden></div></body></html>
