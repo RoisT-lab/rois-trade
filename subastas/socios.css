@@ -24,3 +24,22 @@ body .np-shell{
 .exhibit [aria-pressed=true]{outline-color:#91baff}
 .np-shell :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #bad4ff;outline-offset:3px}
 @media(max-width:760px){.exhibit .hero:before{background:linear-gradient(0deg,#080c13 31%,transparent 75%)}}
+@media(max-width:760px){
+ html,body,body .np-shell{min-height:0!important;height:auto}
+ body .np-shell{padding:12px 14px 28px;overflow-wrap:anywhere}
+ .exhibit .np-header{gap:12px;margin-bottom:12px;padding-bottom:12px}
+ .exhibit .np-brand{width:100%;gap:10px;flex-wrap:wrap}
+ .exhibit .np-brand-logo{width:118px}.np-shell .np-brand-logo .wordmark{height:42px}
+ .exhibit .np-header .np-actions{display:flex;flex-wrap:wrap;gap:6px}
+ .np-shell .np-main,.np-shell .np-layout,.exhibit main form,.np-shell .np-heading>*{min-width:0}
+ .np-shell .np-heading{flex-wrap:wrap}
+ .exhibit .np-heading h1{font-size:25px;line-height:1.16}
+ .np-shell .np-layout{gap:14px}
+ .np-shell .np-grid,.exhibit .halves,.exhibit .kanban,.exhibit .collection{display:grid;grid-template-columns:minmax(0,1fr)}
+ body .np-shell :is(button,summary,.np-menu-toggle),body .exhibit :is(.np-header,.tour) button{min-height:46px;white-space:normal;touch-action:manipulation}
+ body .np-shell :is(select,textarea,input:not([type=checkbox])){font-size:16px;min-width:0;max-width:100%;min-height:46px}
+ .np-shell .np-header select{width:100%}.np-shell .np-quick-actions button{font-size:13px}
+ .exhibit dialog{max-width:96vw;max-height:90dvh;overflow:auto;padding:14px}
+ .exhibit .hero{min-height:380px}
+}
+@media(max-width:760px){.np-shell .np-menu-toggle>span,.np-shell .np-nav button>span{font-size:15px}.np-shell .np-menu-toggle{width:100%;padding:8px}.exhibit .np-primary,.exhibit .np-header button{font-size:14px}.exhibit .np-header .np-actions{justify-content:flex-start}.exhibit .np-brand-title [data-admin]{padding-block:10px}.exhibit .np-header .demo{font-size:11px;letter-spacing:.12em}}

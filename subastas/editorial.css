@@ -88,3 +88,15 @@ form,label{display:grid;gap:10px}input,select{width:100%;min-width:0}
 #content-web .content-video { display:block;margin-top:10px;width:100%;max-width:680px;aspect-ratio:16 / 9;border:0;background:#000; }
 
 #content-web .primary{background:#94bdff;color:#081322;font-weight:600}#content-web .primary:hover{background:#bad4ff}#content-web :focus-visible{outline:3px solid #bad4ff;outline-offset:3px}
+@media(max-width:760px){
+ #content-web{overflow-wrap:anywhere}
+ #content-web :is(input,select,textarea){font-size:16px;max-width:100%;min-width:0}
+ #content-web :is(summary,button,select,input){min-height:46px;white-space:normal}
+ #content-web .content-metrics>div{min-width:0;padding:9px}
+ #content-web .content-metrics{gap:6px}
+ #content-web .content-metrics span{font-size:13px}
+ #content-web dialog{box-sizing:border-box;width:96vw;max-height:92dvh;overflow:auto;padding:14px}
+ #content-web .actions{gap:8px}
+ #content-web .actions button{flex:auto}
+ #content-web .em-node{min-height:48px}
+}

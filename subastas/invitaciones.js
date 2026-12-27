@@ -4,7 +4,7 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
  const box=document.createElement('div');
  host.replaceChildren(box);
  const root=box.attachShadow({mode:'open'});
- root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=azul"><style>
+ root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=mobile1"><style>
  select{width:100%;font:inherit;background:#0d141f;color:inherit;padding:12px;border:1px solid #ffffff50;border-radius:7px}
  .row{border-top:1px solid var(--line);padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .row strong{overflow-wrap:anywhere;font-size:16px}.row div{min-width:0}h2{margin:20px 0}
@@ -61,6 +61,11 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
     <div class="actions"><button class="gold" id="copy">Copiar invitación</button><button id="hide">Ocultar código</button></div>`;
    const note=el('textarea');
    note.value='ROIS TRADE · '+(practice?'Subasta de prueba compartida. Sin cobros ni compromiso de compra.':'Invitación personal a una subasta privada')+'\n' + location.origin + '/invitacion/\nCódigo personal: '+result.pin+'\nNo compartas este código.';
+   if(navigator.share){
+    const share=document.createElement('button');share.className='gold';share.textContent='Compartir invitación';
+    share.onclick=async()=>{try{await navigator.share({title:'Invitación privada · ROIS TRADE',text:note.value})}catch(e){if(e.name!=='AbortError')status.textContent='Usa Copiar invitación para compartirla.'}};
+    el('#copy').before(share);
+   }
    el('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(note.value);el('#copy').textContent='Invitación copiada'}catch{note.focus();note.select();status.textContent='Texto seleccionado. Usa Copiar en tu dispositivo.'}};
    el('#hide').onclick=()=>output.replaceChildren();
    status.textContent='Código generado. No se envió ningún correo.';form.elements.contact.value='';

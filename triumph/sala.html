@@ -7,7 +7,7 @@ window.addEventListener('message',async e=>{
  const r=await fetch('https://ljcfedyosstsnodrzcuy.supabase.co/functions/v1/rois-sales/panel',{method:'POST',headers:{'X-Rois':token,'Content-Type':'application/json'},body:JSON.stringify({file:'/'})});
  if(!r.ok)throw Error();
  const html=(await r.text()).replaceAll('/subastas/rois.svg','/assets/rois-trade-institutional-20260913.png').replaceAll('/triumph-assets/Manrope.ttf','/subastas/Manrope.ttf');
- const extra='<link rel="stylesheet" href="/subastas/socios.css">';
+ const extra='<link rel="stylesheet" href="/subastas/socios.css?v=mobile1">';
  const register=()=>navigator.serviceWorker.controller?.postMessage({token});
  register();
  navigator.serviceWorker.onmessage=ev=>{if(ev.data==='rois:token')register()};

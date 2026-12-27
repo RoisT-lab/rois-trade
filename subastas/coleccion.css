@@ -26,3 +26,29 @@ button:disabled{cursor:default}input[type=checkbox]{accent-color:#94bdff}
 @media(min-width:900px){#practice-tools>section{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}#practice-tools>section>*{grid-column:1}#practice-tools .actions{grid-column:2;grid-row:1/5;margin:auto;padding:0}}
 @media(max-width:520px){header{gap:16px}.actions button{flex:1}article section{padding:16px}dialog{padding:18px}}
 #filter select{display:block;margin:6px 0 16px;width:100%;max-width:540px;padding:12px;background:#0d141f;color:white;border:1px solid #40516a;border-radius:8px;font:inherit;font-size:16px}h1,h3,small{overflow-wrap:anywhere}.cover img{object-fit:contain}
+.quick-bids{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.quick-bids button{padding:8px;font-size:13px;flex:auto;color:#bad4ff}
+@media(max-width:760px){
+ :host{display:block;min-width:0}
+ main{padding:14px;overflow-wrap:anywhere;border-radius:16px}
+ header{padding-bottom:14px;gap:12px}header .actions{padding:0;width:100%}
+ .actions{gap:8px}.actions button{flex:1 1 auto}
+ .grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ article{border-radius:16px}article section,#practice-tools>section{padding:14px}
+ .cover{aspect-ratio:4/3}.cover span{left:10px;top:10px}
+ h1{font-size:26px}h2,h3{font-size:21px}p{font-size:14px}
+ input,select,textarea{font-size:16px!important;max-width:100%;min-width:0}
+ button,summary,select,a,input:not([type=checkbox]){min-height:46px;touch-action:manipulation}
+ summary{padding-block:12px;color:#bad4ff}
+ input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin:0 8px 0 0}
+ input[type=datetime-local]{appearance:none;width:100%;min-width:0}
+ .pair{flex-direction:column;align-items:stretch;gap:0}
+ .pair label{min-width:0}.price strong,b[data-time]{font-variant-numeric:tabular-nums}
+ dialog{position:fixed;inset:auto 0 0;width:100%;max-width:100%;margin:0 auto;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:20px 16px 0;border-radius:22px 22px 0 0;scroll-padding-bottom:112px}
+ dialog form>.actions{position:sticky;bottom:0;background:#0d141f;border-top:1px solid #35465e;padding:12px 0 max(14px,env(safe-area-inset-bottom));margin-top:12px}
+ dialog form>.actions button{padding:10px}
+ dialog label:has([type=checkbox]){display:block;padding:12px;background:#172c4b;border-radius:10px}
+ #output:not(:empty){padding:12px!important}#output .actions{display:grid;grid-template-columns:1fr}#output textarea{min-height:155px}
+ .row button{width:100%}.row div{max-width:100%}.row strong{display:block}
+ .pin{display:block;margin:10px 0;letter-spacing:.07em!important}
+}
+@media(min-width:600px) and (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}dialog{max-width:560px}}

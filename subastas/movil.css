@@ -1,0 +1,50 @@
+@media(max-width:760px){
+ html{scroll-padding:72px 0 110px;-webkit-text-size-adjust:100%}
+ body{min-height:100svh;padding:0 max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:radial-gradient(ellipse 108% 590px at 0 0,#142846,transparent),#080c13}
+ body:has(#menu:not([hidden])){padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ header{margin-bottom:16px;min-height:60px;padding-top:max(5px,env(safe-area-inset-top));gap:6px}
+ header img{width:clamp(128px,36vw,165px)}
+ #session button{font-size:14px;min-height:44px}
+ input,textarea,select{font-size:16px!important;min-width:0;max-width:100%}
+ a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:#91baff30}
+ a:active,button:active,summary:active{filter:brightness(1.28)}
+ #gate{gap:12px;min-height:0;margin:24px auto}
+ #gate h1{font-size:clamp(28px,8vw,38px)}
+ #gate #form{padding:14px;min-width:0}
+ #gate #pin{font-size:22px!important;min-width:0;padding:8px;letter-spacing:.17em}
+ #digits{gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #digits button{border-radius:12px;min-height:clamp(46px,6.6svh,60px);padding:4px}
+ #gate nav{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #gate nav a,.subnav a{display:grid;place-items:center;min-height:44px;text-align:center}
+ #menu:not([hidden]){display:grid;position:fixed;inset:auto 0 0;z-index:50;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px max(4px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));gap:2px;margin:0;background:#0a111df7;border-top:1px solid #344963;box-shadow:0 -14px 34px #02060d66}
+ #menu a,#menu button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:clamp(11px,3vw,13px);font-weight:500;line-height:1.25;min-height:58px;padding:6px 0;letter-spacing:-.02em;border:0;border-radius:11px;background:transparent;color:#bfcbdd}
+ #menu svg{display:block;width:22px;height:22px}
+ #menu [aria-current],#menu .chosen,#menu button[aria-expanded=true]{color:#bcd8ff;background:#1b3456}
+ #menu a[data-tab=inmuebles],#menu a[data-tab=gestion]{display:none}
+ #menu.show a[data-tab=inmuebles],#menu.show a[data-tab=gestion]{display:flex;grid-row:1;flex-direction:row;font-size:15px;gap:10px;background:#152337;grid-column:1/4;margin:0 3px 6px}
+ #menu.show a[data-tab=gestion]{grid-column:4/6}
+ body:has(input:focus,textarea:focus) #menu:not([hidden]){display:none}
+ .subnav{display:flex;gap:6px;margin:0 0 16px}
+ .subnav a{flex:1 1 27%;font-size:13px}
+ .desk{margin:18px 0}.desk h1{font-size:clamp(28px,7vw,36px);line-height:1.15}
+ .desk .bar button,.routes section a,.desk button,.registry summary,.registry a{min-height:46px}
+ .desk .bar button{font-size:14px}
+ .desk .activity{padding:14px}
+ #counts:has(div){gap:8px}
+ #counts div{padding:10px;background:#070e1977;border:1px solid #ffffff10;border-radius:10px;line-height:1.35}
+ #counts b{color:#cce1ff;margin-bottom:4px}
+ #closing a{min-height:48px}
+ .route{display:block;padding:16px;background:linear-gradient(115deg,#111e30,#0d141f)}
+ .registry form>*{min-width:0}.registry :is(button,.primary){width:100%;text-align:center}
+ .registry input,.registry select{min-height:48px}.registry textarea{min-height:130px}
+ .registry summary{display:flex;align-items:center;justify-content:center;border:1px solid #40516a;border-radius:9px;background:#12243e}
+ .registry details[open] summary{margin-bottom:12px}
+ .registry img{display:block;max-width:100%;width:100%;height:200px;object-fit:contain;background:#080c13;border-radius:10px;margin:12px auto}
+ .registry input::file-selector-button{padding:9px;background:#243e60;border:none;border-radius:6px;color:white}
+ #workspace>iframe{display:block}
+ #workspace>iframe[title="Panel de socios"]{width:calc(100% + 28px);margin:0 -14px;border:0;border-radius:0}
+}
+#menu svg,#menu button{display:none}
+@media(max-width:760px){#menu svg{display:block}#menu button{display:flex}}
+@media(max-width:360px){#menu a[data-tab=invitaciones]{font-size:10px}.desk .bar{gap:4px}.desk .bar button{font-size:13px;padding:8px}}
+@media(max-height:510px) and (orientation:landscape) and (max-width:960px){#gate{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0;max-width:none}#gate section{display:block}#gate nav{display:none}#form{padding:8px}#digits{gap:5px}#digits button{min-height:44px}#gate h1{font-size:28px}}

@@ -5,3 +5,20 @@ button:not(.ghost){background:#94bdff;color:#081322}button:not(.ghost):hover{bac
 :is(button,a,input,select):focus-visible{outline:3px solid #bad4ff;outline-offset:3px}
 .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.stat{container-type:inline-size}.stat strong{font-size:clamp(1rem,11cqi,1.8rem)}
 .side,header,footer{display:none!important}.frame.layout{display:block;padding-top:14px}body{min-height:0}
+@media(max-width:760px){
+ *{min-width:0;overflow-wrap:anywhere}
+ .frame{width:calc(100% - 24px)}
+ .top.frame{flex-wrap:wrap;gap:8px;padding-block:10px}
+ .layout,.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ .side{display:grid;grid-template-columns:1fr 1fr;position:static;gap:6px}
+ .side small{grid-column:1/-1}
+ .side a,.panel a,button,summary,.tools a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px;text-align:center}
+ .side a{border:1px solid #35465e;border-radius:10px;font-size:14px}
+ .form,.row,.tools{flex-wrap:wrap;gap:10px}
+ .form label,.form button,.row form{flex:1 1 100%;width:100%}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{padding:12px}.stats .stat strong{font-size:clamp(15px,4vw,22px);line-height:1.3}
+ input,select,textarea{font-size:16px;min-height:46px;max-width:100%;width:100%}
+ .panel,.hero{padding:15px;border-radius:14px}.hero h1{font-size:28px}
+}
+@media(max-width:760px){.frame.layout{width:100%;padding:8px}.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}}

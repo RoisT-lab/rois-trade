@@ -8,6 +8,17 @@ export async function manage(host,view,auth){
  const nav=document.querySelector('#menu');
  const current=Object.hasOwn(internal,view)?'gestion':view==='demostracion'?'panel':view;
  nav.innerHTML=Object.entries(groups).map(([v,name])=>`<a data-tab="${v}" href="${href(v)}" ${v===current?'aria-current="page"':''}>${name}</a>`).join('');
+ const paths={inicio:'M3 10L12 3 21 10V21H15V14H9V21H3Z',subastas:'M3 21L13 11 M8 6L13 1 22 10 17 15Z M14 21H22',invitaciones:'M2 5H22V19H2Z M2 6L12 13 22 6',inmuebles:'M3 21H21 M5 21V3H15V21 M15 9H20V21 M9 7H11 M9 11H11 M9 15H11',panel:'M3 21V18Q3 14 9 14T15 18V21 M9 3A4 4 0 1 0 9 11A4 4 0 1 0 9 3 M16 4Q22 7 16 11 M18 14Q22 15 21 21',gestion:'M3 5H21 M3 12H21 M3 19H21 M7 3V7 M16 10V14 M9 17V21',more:'M4 12H5 M11 12H12 M18 12H19'};
+ const icon=v=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${v==='more'?3:1.7}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[v]}"/></svg>`;
+ nav.querySelectorAll('a').forEach(a=>a.insertAdjacentHTML('afterbegin',icon(a.dataset.tab)));
+ const more=document.createElement('button');
+ more.innerHTML=icon('more')+'Más';more.setAttribute('aria-expanded','false');
+ if(['inmuebles','gestion'].includes(current))more.className='chosen';
+ const toggle=show=>{nav.classList.toggle('show',show);more.setAttribute('aria-expanded',String(show))};
+ more.onclick=()=>toggle(!nav.classList.contains('show'));
+ document.addEventListener('click',e=>{if(!nav.contains(e.target))toggle(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+ nav.append(more);
  nav.hidden=false;
  if(current==='gestion'&&view!=='gestion'){
   nav.insertAdjacentHTML('afterend','<nav class="subnav" aria-label="Gestión interna">'+Object.entries(internal).map(([v,name])=>`<a href="${href(v)}" ${v===view?'aria-current="page"':''}>${name}</a>`).join('')+'</nav>');
@@ -28,7 +39,7 @@ export async function manage(host,view,auth){
   });
   return true;
  }
- if(view==='panel'){const {directory}=await import('./socios.js?v=1');await directory(desk,auth);return true}
+ if(view==='panel'){const {directory}=await import('./socios.js?v=mobile1');await directory(desk,auth);return true}
  desk.innerHTML=title('ROIS TRADE · ADMINISTRACIÓN','Resumen operativo')+
  `<section class="activity"><div class="bar"><h2>Subastas privadas</h2><button id="reload">Actualizar</button></div><div id="counts" role="status"></div><div id="closing"></div></section><div class="routes">`+
  link('subastas','Lotes y pujas','Preparar lotes, publicar ventas o iniciar una prueba.')+

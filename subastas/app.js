@@ -66,6 +66,12 @@ async function panel(){
   if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data!=='rois:ready')return;
   frame.contentWindow.postMessage({token},location.origin);
  });
+ frame.addEventListener('load',()=>{
+  const doc=frame.contentDocument;if(!doc?.body)return;
+  const mobile=matchMedia('(max-width:760px)');
+  const fit=()=>{frame.style.height=mobile.matches?Math.ceil(doc.body.getBoundingClientRect().height+2)+'px':''};
+  new ResizeObserver(fit).observe(doc.body);mobile.addEventListener('change',fit);fit();
+ });
  host.replaceChildren(frame)
 }
 async function ops(tab,form,revision){
@@ -86,7 +92,7 @@ async function ops(tab,form,revision){
    try{await ops(tab,Array.from(new FormData(e.target)),result.revision)}catch(err){alert(err.message)}
   };
  };
- frame.srcdoc=result.html.replace('</head>', '<link rel="stylesheet" href="/subastas/operacion.css?v=gestion"></head>');
+ frame.srcdoc=result.html.replace('</head>', '<link rel="stylesheet" href="/subastas/operacion.css?v=mobile1"></head>');
  host.replaceChildren(frame);
 }
 async function open(){
@@ -94,10 +100,10 @@ async function open(){
  const admin=role==='admin',view=query.get('vista')||'inicio';
  try{
   if(admin){
-   const {manage}=await import('./gestion.js?v=2');
+   const {manage}=await import('./gestion.js?v=mobile1');
    if(await manage(host,view,auth))return;
    if(view==='contenido'){
-    const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=azul';document.head.append(css);
+    const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=mobile1';document.head.append(css);
     host.id='content-web';
     const {mountContentWeb}=await import('./content-web.js');
     return await mountContentWeb(host,{t:es=>es,auth});
@@ -105,7 +111,7 @@ async function open(){
    if(['resumen','usuarios','membresias','finanzas'].includes(view))return await ops(view);
   }
   if(role==='partner'||(admin&&view==='demostracion'))return await panel();
-  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=socios':'./coleccion.js?v=socios');
+  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=mobile1':'./coleccion.js?v=mobile1');
   await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>{const q=new URLSearchParams(location.search);q.set('vista','panel');location.search=q},id=>go('invitaciones',id),query.get('lote'));
  }catch(err){host.textContent='No se pudo cargar el panel. '+err.message}
 }

@@ -47,6 +47,20 @@ export async function directory(desk,auth){
   pick.onchange=change;if(group)group.onchange=change;
   if(!cid)desk.querySelectorAll('details')[1].open=true;
   else if(!pieces.length)desk.querySelectorAll('details')[2].open=true;
+  const photo=desk.querySelector('input[type=file]');
+  if(photo){
+   const preview=document.createElement('img');preview.alt='Vista previa de la pieza';
+   photo.onchange=()=>{
+    if(preview.src)URL.revokeObjectURL(preview.src);
+    preview.remove();
+    if(photo.files[0]&&photo.files[0].size<=20000000){
+     preview.src=URL.createObjectURL(photo.files[0]);
+     preview.onload=()=>URL.revokeObjectURL(preview.src);
+     preview.onerror=()=>{URL.revokeObjectURL(preview.src);preview.remove()};
+     photo.after(preview);
+    }
+   };
+  }
   desk.querySelectorAll('form').forEach(f=>f.onsubmit=async e=>{
    e.preventDefault();
    const op=f.dataset.op,msg=f.querySelector('[role=alert]'),data=Object.fromEntries(new FormData(f));

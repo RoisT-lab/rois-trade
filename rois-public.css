@@ -3,3 +3,13 @@
 @media(max-width:740px){#homeView .fr-nav-links{width:calc(100% + 90px);margin:0 -90px 0 0;gap:6px 14px}.fr-site .fr-actions{gap:12px 20px}.fr-public .fr-form-grid{grid-template-columns:1fr}}
 #homeView .fr-nav{width:100%}.fr-site h1{text-wrap:balance}.fr-site .fr-text-link{gap:7px}
 .fr-public .fr-logo img{max-width:100%}
+@media(max-width:760px){
+ .dashboard .workspace,.dashboard .workspace>*{min-width:0;overflow-wrap:anywhere}
+ .dashboard :is(.mobile-dash-toggle,.mobile-menu-close,.side-nav button,.btn),.fr-site :is(.fr-button,.fr-text-link){min-height:46px;touch-action:manipulation}
+ .dashboard :is(input,textarea,select),.fr-site :is(input,textarea,select),.fr-form-panel :is(input,textarea,select){min-width:0;max-width:100%;font-size:16px!important}
+ .dashboard .sidebar{overscroll-behavior:contain;scroll-padding-bottom:80px}
+ .dashboard .workspace{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ .dashboard .mobile-appbar{padding-top:env(safe-area-inset-top)}
+ .dashboard dialog{box-sizing:border-box;max-width:96vw;max-height:92dvh;overflow:auto}
+ .fr-site .fr-actions>*{max-width:100%;white-space:normal}
+}

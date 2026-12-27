@@ -6,9 +6,9 @@ const minimum=l=>l.top?l.top+l.step:l.opening;
 export function mount(host,token,admin=false,practice=false,guest=false,openPanel,invite){
  const box=document.createElement('div');host.replaceChildren(box);
  const root=box.attachShadow({mode:'open'});
- root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=socios"><main>
+ root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=mobile1"><main>
  <header><div><small>${practice?'COLECCIONISTA · PRUEBA':'VENTA PRIVADA'}</small><h1>Galería privada</h1></div>
- <div class="actions">${admin?'<button id="panel">Panel privado</button>':''}${practice||guest?'<button id="exit">Salir</button>':''}<button id="refresh">Actualizar</button></div></header>
+ <div class="actions">${admin?'<button id="panel">Panel privado</button>':''}<button id="refresh">Actualizar</button></div></header>
  <div id="filter"></div><div id="practice-tools"></div><p id="message" role="status">Consultando la colección…</p><div id="gallery"></div>
  <dialog aria-labelledby="title"></dialog></main>`;
  const el=s=>root.querySelector(s),gallery=el('#gallery'),dialog=el('dialog');
@@ -105,7 +105,7 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   const titles={startPractice:'Iniciar prueba',stopPractice:'Finalizar prueba',edit:'Preparar lote',publish:'Publicar venta',cancel:'Cancelar venta',history:'Registro de pujas',bid:'Hacer oferta'};
   dialog.innerHTML=`<form><small>${esc(b.name)}</small><h2 id="title">${titles[op]}</h2>
   ${op==='startPractice'?`<p>El reloj empieza al confirmar. Después podrás generar un código por participante. Las ofertas no generan cargos.</p><label>Duración en minutos<select name="minutes" style="background:#0d141f;color:white;padding:10px;margin-left:10px"><option>15</option><option selected>30</option><option>60</option><option>120</option></select></label>`:op==='stopPractice'?'<p>Se cerrarán las pujas y los códigos dejarán de funcionar. Se conservará el historial de la prueba.</p>':op==='edit'?`<label>Unidad y condición verificadas<input name="unit" maxlength="100" required value="${esc(b.unit||b.reference)}" placeholder="Referencia y estado de conservación"></label>
-  <div class="pair"><label>Salida en MXN<input name="opening" type="number" min="1" max="999999999" required value="${l?.opening||''}"></label><label>Incremento en MXN<input name="step" type="number" min="1" max="999999999" required value="${l?.step||''}"></label></div>
+  <div class="pair"><label>Salida en MXN<input inputmode="numeric" name="opening" type="number" min="1" max="999999999" required value="${l?.opening||''}"></label><label>Incremento en MXN<input inputmode="numeric" name="step" type="number" min="1" max="999999999" required value="${l?.step||''}"></label></div>
   <label>Inicio · hora local<input name="starts" type="datetime-local" required value="${local(l?.starts)}"></label><label>Cierre · hora local<input name="ends" type="datetime-local" required value="${local(l?.ends)}"></label>
   <label>Condiciones de venta<textarea name="terms" required minlength="10" maxlength="2500" placeholder="Impuestos, entrega, vigencia y adjudicación">${esc(l?.terms)}</textarea></label>`:
   op==='history'?'<div id="history">Consultando…</div>':op==='cancel'?'<p>La venta se cerrará sin adjudicación. Se conservará el registro de las pujas.</p>':
@@ -113,7 +113,19 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   ${op==='publish'?`<p>Salida ${mx(l.opening)} · Incremento ${mx(l.step)}</p><label><input type="checkbox" required> Verifiqué la unidad, la autorización de venta y las condiciones. Publicar para coleccionistas.</label>`:
   `<b data-time="${l.id}"></b><label>Oferta en MXN · mínimo ${mx(minimum(l))}<input type="number" name="amount" ${practice||b.practice?'value="'+minimum(l)+'"':''} min="${minimum(l)}" max="999999999" required inputmode="numeric"></label><label><input type="checkbox" required> ${practice||b.practice?'Entiendo que es una puja de prueba.':guest?'Soy el destinatario de la invitación y acepto las condiciones de la venta.':'Acepto las condiciones y autorizo compartir mi correo con administración para esta venta.'}</label>`}`}
   <p id="error" role="alert"></p><div class="actions"><button type="button" id="close">Volver</button>${op==='history'?'':`<button class="gold" id="offer">${op==='edit'?'Guardar borrador':op==='bid'?'Confirmar oferta':titles[op]}</button>`}</div></form>`;
-  dialog.showModal();tick();el('#close').onclick=()=>dialog.close();
+  if(op==='bid'){
+   const amount=el('[name=amount]');
+   const shortcuts=document.createElement('div');shortcuts.className='quick-bids';
+   for(const [label,value] of [['Mínimo',minimum(l)],['+1 incremento',minimum(l)+l.step],['+2 incrementos',minimum(l)+2*l.step]]){
+    if(value>999999999)continue;
+    const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.title=mx(value);
+    btn.onclick=()=>{amount.value=value;amount.dispatchEvent(new Event('input'))};
+    shortcuts.append(btn);
+   }
+   amount.closest('label').after(shortcuts);
+   el('#title').tabIndex=-1;el('#title').autofocus=true;
+  }
+  dialog.showModal();dialog.scrollTop=0;tick();el('#close').onclick=()=>dialog.close();
   if(op==='history')api('history',{id:l.id}).then(v=>{if(selected===l&&el('#history'))el('#history').innerHTML=v.results.map((r,i)=>`<p>${i?'':phase(l)==='Cerrada'?'Mejor oferta al cierre · ':''}<strong>${mx(r.amount)}</strong><br>${esc(r.contact)} · ${date(r.placed)}</p>`).join('')||'Sin ofertas.'}).catch(e=>el('#error').textContent=e.message);
   el('form').onsubmit=async e=>{
    e.preventDefault();if(busy||op==='history')return;
@@ -132,7 +144,7 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
  }
  dialog.oncancel=e=>{if(busy)e.preventDefault()};
  dialog.onclose=()=>{selected=null;refresh(true)};
- if(guest||practice)el('#exit').onclick=token.exit;
+
  if(admin)el('#panel').onclick=openPanel;
  el('#refresh').onclick=()=>refresh(true);
  refresh(true);
