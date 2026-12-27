@@ -4,3 +4,4 @@ header .brand{display:none}.top.frame{justify-content:flex-end;min-height:56px}
 button:not(.ghost){background:#94bdff;color:#081322}button:not(.ghost):hover{background:#bad4ff}
 :is(button,a,input,select):focus-visible{outline:3px solid #bad4ff;outline-offset:3px}
 .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.stat{container-type:inline-size}.stat strong{font-size:clamp(1rem,11cqi,1.8rem)}
+.side,header,footer{display:none!important}.frame.layout{display:block;padding-top:14px}body{min-height:0}

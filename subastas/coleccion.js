@@ -38,7 +38,7 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   el('h1').textContent=data.brand+' Querétaro';
   const shared=data.lots.find(l=>l.phase==='practice'&&phase(l)==='En puja');
   if(admin){
-   el('#panel').textContent='Panel '+data.brand;
+   el('#panel').textContent='Gestión del socio';
    el('#practice-tools').innerHTML=`<section>
      <small>PRUEBA COMPARTIDA · SIN COBROS</small><h3>${esc(data.practiceName)}</h3>
      <p>Salida $300,000 MXN · Incremento $5,000 MXN. Cada invitado puja con su propio código en la misma sala.</p>

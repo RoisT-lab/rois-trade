@@ -73,10 +73,12 @@ async function ops(tab,form,revision){
  const frame=document.createElement('iframe');frame.title='Administración ROIS';
  frame.onload=()=>{
   const doc=frame.contentDocument;
+  new ResizeObserver(()=>{frame.style.height=(doc.body.offsetHeight+32)+'px'}).observe(doc.body);
   doc.addEventListener('click',e=>{
    const a=e.target.closest('a');if(!a)return;
    e.preventDefault();const url=new URL(a.getAttribute('href'),location.origin);
    if(url.pathname==='/administracion')go(url.searchParams.get('vista')||'resumen');
+   else if(url.pathname==='/administracion/subastas')go(url.searchParams.get('vista')||'subastas');
    else location.href=url.pathname+(url.pathname==='/'?'':'/')+url.search;
   });
   doc.onsubmit=async e=>{
@@ -84,16 +86,16 @@ async function ops(tab,form,revision){
    try{await ops(tab,Array.from(new FormData(e.target)),result.revision)}catch(err){alert(err.message)}
   };
  };
- frame.srcdoc=result.html.replace('</head>', '<link rel="stylesheet" href="/subastas/operacion.css"></head>');
+ frame.srcdoc=result.html.replace('</head>', '<link rel="stylesheet" href="/subastas/operacion.css?v=gestion"></head>');
  host.replaceChildren(frame);
 }
 async function open(){
  gate.hidden=true;$('#session').hidden=false;host.hidden=false;host.textContent='Cargando…';
- const admin=role==='admin',view=query.get('vista')||(location.pathname==='/administracion/'?'resumen':'subastas');
+ const admin=role==='admin',view=query.get('vista')||'inicio';
  try{
   if(admin){
-   $('#menu').hidden=false;
-   const link=$('[data-tab="'+(['subastas','invitaciones','panel','contenido'].includes(view)?view:'resumen')+'"]');link.setAttribute('aria-current','page');
+   const {manage}=await import('./gestion.js?v=1');
+   if(await manage(host,view,auth))return;
    if(view==='contenido'){
     const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=azul';document.head.append(css);
     host.id='content-web';
@@ -102,8 +104,8 @@ async function open(){
    }
    if(['resumen','usuarios','membresias','finanzas'].includes(view))return await ops(view);
   }
-  if(role==='partner'||(admin&&view==='panel'))return await panel();
-  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=azul':'./coleccion.js?v=azul');
+  if(role==='partner'||(admin&&view==='demostracion'))return await panel();
+  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=azul':'./coleccion.js?v=gestion');
   await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>go('panel'),id=>go('invitaciones',id),query.get('lote'));
  }catch(err){host.textContent='No se pudo cargar el panel. '+err.message}
 }
