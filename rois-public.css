@@ -1,0 +1,5 @@
+.fr-nav-links{flex-wrap:wrap}.fr-site .fr-caption a{text-decoration:underline;text-underline-offset:4px}.fr-site .fr-mandate-foot a{color:#a9caff;font-size:12px}.fr-site .fr-mandate-row strong{line-height:1.35}.fr-site .fr-actions a{min-height:44px;display:inline-flex;align-items:center}.fr-site .fr-card .fr-text-link{margin-top:20px}.fr-site .fr-contact .fr-form-panel{margin-top:0}.fr-site .fr-selector a:focus-visible{outline:3px solid #aacbff}.fr-nav-links a{padding-block:6px}
+@media(max-width:900px){.fr-nav{gap:18px;flex-wrap:wrap}.fr-nav-links{gap:10px 18px}.fr-public .fr-nav-links{width:100%}}
+@media(max-width:740px){#homeView .fr-nav-links{width:calc(100% + 90px);margin:0 -90px 0 0;gap:6px 14px}.fr-site .fr-actions{gap:12px 20px}.fr-public .fr-form-grid{grid-template-columns:1fr}}
+#homeView .fr-nav{width:100%}.fr-site h1{text-wrap:balance}.fr-site .fr-text-link{gap:7px}
+.fr-public .fr-logo img{max-width:100%}
