@@ -1,0 +1,11 @@
+#form{overflow-wrap:anywhere}
+#form h2{font-weight:500;letter-spacing:-.04em;font-size:28px;margin:12px 0}
+#form p{color:#becbe0;line-height:1.55}
+#form :is(button,a,input){display:block;padding:14px;width:100%;font-size:16px;margin-top:12px;border-radius:10px;text-align:center;min-height:48px}
+#form .main-key{background:#94bdff;color:#080c13;font-weight:650}
+#form .main-key:disabled{opacity:.6}
+#form details{margin-top:14px;border-top:1px solid #35465e}
+#form summary{padding:16px 0;color:#aaccff;cursor:pointer}
+#form #feedback{margin-bottom:0;color:#ffdda6}
+#form #feedback:empty{display:none}
+#form input[type=password]{letter-spacing:.18em}

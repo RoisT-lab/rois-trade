@@ -27,7 +27,7 @@ export async function manage(host,view,auth){
  host.innerHTML='<main class="desk"></main>';
  const desk=host.firstChild;
  if(view==='gestion'){
-  desk.innerHTML=title('ADMINISTRACIÓN','Gestión interna')+'<div class="routes">'+link('contenido','Contenido','Planificar y revisar publicaciones.')+link('usuarios','Usuarios','Registrar usuarios y gestionar su estado.')+link('membresias','Membresías','Asignar planes y revisar vencimientos.')+link('finanzas','Finanzas','Registrar ingresos, egresos y pagos pendientes.')+link('resumen','Resumen interno','Consultar indicadores del entorno de prueba.')+'</div><p>Usuarios, membresías y finanzas operan con datos de prueba. Los códigos de subasta se administran en Invitaciones.</p>';
+  desk.innerHTML=title('ADMINISTRACIÓN','Gestión interna')+'<div class="routes">'+link('contenido','Contenido','Planificar y revisar publicaciones.')+link('usuarios','Usuarios','Registrar usuarios y gestionar su estado.')+link('membresias','Membresías','Asignar planes y revisar vencimientos.')+link('finanzas','Finanzas','Registrar ingresos, egresos y pagos pendientes.')+link('resumen','Resumen interno','Consultar indicadores del entorno de prueba.')+'</div><p>Usuarios, membresías y finanzas operan con datos de prueba. Las invitaciones de subasta se administran en Invitaciones.</p>';
   return true;
  }
  if(view==='inmuebles'){
@@ -43,7 +43,7 @@ export async function manage(host,view,auth){
  desk.innerHTML=title('ROIS TRADE · ADMINISTRACIÓN','Resumen operativo')+
  `<section class="activity"><div class="bar"><h2>Subastas privadas</h2><button id="reload">Actualizar</button></div><div id="counts" role="status"></div><div id="closing"></div></section><div class="routes">`+
  link('subastas','Lotes y pujas','Preparar lotes, publicar ventas o iniciar una prueba.')+
- link('invitaciones','Invitaciones','Generar códigos de 10 dígitos y revisar accesos.')+
+ link('invitaciones','Invitaciones','Crear enlaces personales y revisar accesos.')+
  link('panel','Socios comerciales','Registrar socios, crear colecciones y añadir piezas.')+link('inmuebles','Sector inmobiliario','Compartir formularios de compra, venta y proyectos.')+'</div>';
  const btn=desk.querySelector('button'),counts=desk.querySelector('#counts'),closing=desk.querySelector('#closing');
  async function refresh(){

@@ -11,10 +11,10 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
  .pin{font-size:clamp(22px,4vw,34px);letter-spacing:.12em;font-variant-numeric:tabular-nums}
  #output:not(:empty){background:#172c4b;padding:20px;border-radius:10px;margin-top:12px}#output textarea{font-size:16px}
  </style><main><header><div><small>ACCESO PRIVADO</small><h1>Invitaciones</h1></div></header>
- <p>Genera un código por coleccionista. En las pruebas, las pujas son simuladas. En las ventas, el código permite pujar a nombre del correo indicado. Compártelo solo con su destinatario.</p>
+ <p>Genera un enlace personal por coleccionista. En las pruebas, las pujas son simuladas. En las ventas, la llave permite pujar a nombre del correo indicado. Compártelo solo con su destinatario.</p>
  <form><label>Subasta<select name="lot" required></select></label>
  <label>Correo del coleccionista<input name="contact" type="email" placeholder="nombre@ejemplo.com" required maxlength="254"></label>
- <div class="actions"><button class="gold" disabled>Generar código numérico</button></div></form>
+ <div class="actions"><button class="gold" disabled>Crear invitación privada</button></div></form>
  <p id="status" role="status">Cargando…</p><div id="output" aria-live="polite"></div>
  <h2>Historial de acceso</h2><div id="list"></div></main>`;
  const el=s=>root.querySelector(s),form=el('form'),status=el('#status'),output=el('#output');
@@ -31,7 +31,7 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
   el('select').innerHTML=lots.map(l=>`<option data-mode="${l.phase}" value="${esc(l.id)}">${l.phase==="practice"?"PRUEBA":"VENTA"} · ${esc(l.title)} · ${esc(l.unit)} · Cierre ${date(l.ends)}</option>`).join('');
   if(lots.some(l=>l.id===old))el('select').value=old;
   form.hidden=!lots.length;el('form button').disabled=!lots.length;
-  if(!lots.length&&!selectedLot)status.textContent='En Subastas, inicia una prueba o publica una venta para generar códigos.';
+  if(!lots.length&&!selectedLot)status.textContent='En Subastas, inicia una prueba o publica una venta para crear invitaciones.';
   el('#list').innerHTML=items.map(i=>{
    const state=i.revoked?'Revocada':i.phase==='cancelled'?'Cancelada':i.ends<=now?'Vencida':i.last_used?'Usada · vigente':'Vigente';
    return `<div class="row"><div><small>${i.phase==="practice"?"PRUEBA":"VENTA"} · ${state}</small><strong>${esc(i.contact)}</strong><p>${esc(i.title)} · Emitida ${date(i.issued)} · Cierre ${date(i.ends)}</p>${i.last_used?'<p>Último acceso '+date(i.last_used)+'</p>':''}</div>
@@ -55,12 +55,12 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
   try{
    const practice=el('select').selectedOptions[0].dataset.mode==='practice';
    const result=await api('invite',{id,contact,practice});shown=result.id;
-   output.innerHTML=`<small>${practice?"Prueba":"Venta"} · Código para ${esc(contact)}</small><strong class="pin">${result.pin}</strong>
-    <p>Cópialo ahora. El código solo se muestra al generarlo y vence al cerrar la subasta.</p>
+   output.innerHTML=`<small>${practice?"Prueba":"Venta"} · Invitación para ${esc(contact)}</small>
+    <p>Este enlace solo se muestra ahora. Permite activar una llave personal para este lote.</p>
     <textarea readonly aria-label="Invitación para copiar"></textarea>
-    <div class="actions"><button class="gold" id="copy">Copiar invitación</button><button id="hide">Ocultar código</button></div>`;
+    <div class="actions"><button class="gold" id="copy">Copiar invitación</button><button id="hide">Ocultar enlace</button></div>`;
    const note=el('textarea');
-   note.value='ROIS TRADE · '+(practice?'Subasta de prueba compartida. Sin cobros ni compromiso de compra.':'Invitación personal a una subasta privada')+'\n' + location.origin + '/invitacion/\nCódigo personal: '+result.pin+'\nNo compartas este código.';
+   note.value='ROIS TRADE · '+(practice?'Simulación sin cobros.':'Subasta privada.')+' Activa tu llave personal. No reenvíes el enlace.\n'+location.origin+'/invitacion/#activar='+result.activation;
    if(navigator.share){
     const share=document.createElement('button');share.className='gold';share.textContent='Compartir invitación';
     share.onclick=async()=>{try{await navigator.share({title:'Invitación privada · ROIS TRADE',text:note.value})}catch(e){if(e.name!=='AbortError')status.textContent='Usa Copiar invitación para compartirla.'}};
@@ -68,7 +68,7 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
    }
    el('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(note.value);el('#copy').textContent='Invitación copiada'}catch{note.focus();note.select();status.textContent='Texto seleccionado. Usa Copiar en tu dispositivo.'}};
    el('#hide').onclick=()=>output.replaceChildren();
-   status.textContent='Código generado. No se envió ningún correo.';form.elements.contact.value='';
+   status.textContent='Enlace generado. No se envió ningún correo.';form.elements.contact.value='';
    await load();
   }catch(e){status.textContent=e.message}finally{busy=false;el('form button').disabled=false}
  };
