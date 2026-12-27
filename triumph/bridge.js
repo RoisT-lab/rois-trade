@@ -21,7 +21,7 @@ async function load(e){
  const command=file==='/room'?await e.request.json():undefined;
  const r=await fetch('https://ljcfedyosstsnodrzcuy.supabase.co/functions/v1/rois-sales/panel',{method:'POST',headers:{'Content-Type':'application/json','X-Rois':token},body:JSON.stringify({file,command}),credentials:'omit'});
  const headers={'Content-Type':r.headers.get('content-type'),'Cache-Control':'no-store'};
- if(file.endsWith('.css'))return new Response((await r.text()).replaceAll('/font.ttf','/subastas/Manrope.ttf'),{headers});
+ if(file.endsWith('.css'))return new Response((await r.text()).replaceAll('/font.ttf','/subastas/Manrope.ttf').replaceAll('/triumph-assets/Manrope.ttf','/subastas/Manrope.ttf'),{headers});
  const range=e.request.headers.get('range')?.match(/^bytes=(\d+)-(\d*)$/);
  if(range&&r.ok){
   const buf=await r.arrayBuffer(),a=+range[1],b=range[2]?Math.min(+range[2],buf.byteLength-1):buf.byteLength-1;

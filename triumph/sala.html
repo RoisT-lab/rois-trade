@@ -6,7 +6,7 @@ window.addEventListener('message',async e=>{
  try{
  const r=await fetch('https://ljcfedyosstsnodrzcuy.supabase.co/functions/v1/rois-sales/panel',{method:'POST',headers:{'X-Rois':token,'Content-Type':'application/json'},body:JSON.stringify({file:'/'})});
  if(!r.ok)throw Error();
- const html=await r.text();
+ const html=(await r.text()).replaceAll('/triumph-assets/Manrope.ttf','/subastas/Manrope.ttf');
  const extra='<style>.exhibit .wordmark img,.np-brand-logo .wordmark img{width:100%!important;height:100%!important;inset:0!important;transform:none!important;object-fit:contain;object-position:left center}</style>';
  const register=()=>navigator.serviceWorker.controller?.postMessage({token});
  register();
