@@ -1,0 +1,26 @@
+html body{margin:0;background:#080c13}
+body .np-shell{
+ --np-bg:#080c13;--np-panel:#0d141f;--np-raised:#172c4b;--np-line:#2a3443;--np-gold:#91baff;
+ --frost:#f1f4fa;--muted:#aeb9ca;--green:#111e31;
+ color:#f1f4fa;background:radial-gradient(ellipse at 95% 0,#172c4b,transparent 50%),#080c13;scrollbar-color:#50627c #080c13
+}
+.exhibit .wordmark img,.np-brand-logo .wordmark img{width:100%!important;height:100%!important;inset:0!important;transform:none!important;object-fit:contain;object-position:left center}
+.np-shell .np-brand-logo .wordmark{height:62px}
+.np-shell .np-brand-logo img{mix-blend-mode:normal}
+.np-shell .np-header button,.np-shell .np-quick-actions button,.exhibit .np-header select,.np-shell input,.np-shell textarea,.np-shell select{background:#0d141f;border-color:#40516a}
+.np-shell .np-sidebar,.exhibit .np-sidebar{background:linear-gradient(150deg,#111e31,#0d141f);border-color:#2a3443}
+.np-shell .np-nav button[aria-current],.np-shell .np-legacy .sh-nav button[aria-current]{background:#172c4b;border-color:#40516a;box-shadow:inset 3px 0 #94bdff;color:#cce1ff}
+.np-shell .np-heading:after,.exhibit .bars span{background:linear-gradient(90deg,#588fdc,#bad4ff)}
+.np-shell .np-card,.np-shell .np-feature .np-card,.np-shell .np-priority,.exhibit .tile,.exhibit .kanban>div,.exhibit .equation,.exhibit .halves>article,.exhibit main details,.exhibit main form{background:#0d141f;border-color:#2a3443}
+.np-shell .np-priorities,.np-shell .np-feature,.exhibit .onSide,.exhibit .kanban button,.exhibit .toast,.exhibit .tour{background:linear-gradient(130deg,#172c4b,#0d141f);border-color:#40516a}
+.exhibit .onSide button{background:#172c4b}
+.exhibit .np-shell .np-primary,.np-shell .np-primary,.exhibit .silver{color:#081322;background:#94bdff;border-color:#94bdff}
+.np-shell .np-primary:hover,.exhibit .silver:hover{color:#081322;background:#bad4ff}
+.exhibit .demo:before{background:#94bdff;box-shadow:0 0 0 3px #91baff22}
+.exhibit .hero,.exhibit .lens{background-color:#080c13}
+.exhibit .hero:before{background:linear-gradient(90deg,#080c13 6%,#080c13eb 14%,#080c13c9 24%,transparent 63%)}
+.exhibit .story small,.exhibit i,.exhibit .caption{color:#dce9fb}
+.exhibit .history{border-color:#91baff}
+.exhibit [aria-pressed=true]{outline-color:#91baff}
+.np-shell :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #bad4ff;outline-offset:3px}
+@media(max-width:760px){.exhibit .hero:before{background:linear-gradient(0deg,#080c13 31%,transparent 75%)}}

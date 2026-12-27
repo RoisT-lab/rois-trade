@@ -4,13 +4,13 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
  const box=document.createElement('div');
  host.replaceChildren(box);
  const root=box.attachShadow({mode:'open'});
- root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css"><style>
- select{width:100%;font:inherit;background:#1a2022;color:inherit;padding:12px;border:1px solid #ffffff50;border-radius:7px}
+ root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=azul"><style>
+ select{width:100%;font:inherit;background:#0d141f;color:inherit;padding:12px;border:1px solid #ffffff50;border-radius:7px}
  .row{border-top:1px solid var(--line);padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .row strong{overflow-wrap:anywhere;font-size:16px}.row div{min-width:0}h2{margin:20px 0}
  .pin{font-size:clamp(22px,4vw,34px);letter-spacing:.12em;font-variant-numeric:tabular-nums}
- #output:not(:empty){background:#24312d;padding:20px;border-radius:10px;margin-top:12px}#output textarea{font-size:16px}
- </style><main><header><div><img src="/subastas/rois.svg" alt="ROIS TRADE" width="184" style="display:block;max-width:100%;height:auto;margin-bottom:24px"><small>ACCESO PRIVADO</small><h1>Invitaciones</h1></div></header>
+ #output:not(:empty){background:#172c4b;padding:20px;border-radius:10px;margin-top:12px}#output textarea{font-size:16px}
+ </style><main><header><div><small>ACCESO PRIVADO</small><h1>Invitaciones</h1></div></header>
  <p>Genera un código por coleccionista. En las pruebas, las pujas son simuladas. En las ventas, el código permite pujar a nombre del correo indicado. Compártelo solo con su destinatario.</p>
  <form><label>Subasta<select name="lot" required></select></label>
  <label>Correo del coleccionista<input name="contact" type="email" placeholder="nombre@ejemplo.com" required maxlength="254"></label>

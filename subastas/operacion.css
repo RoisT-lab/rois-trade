@@ -1,0 +1,6 @@
+:root{--bg:#080c13;--panel:#0d141f;--panel-light:#111e31;--line:#2a3443;--text:#f1f4fa;--muted:#aeb9ca;--blue:#91baff}
+header .brand{display:none}.top.frame{justify-content:flex-end;min-height:56px}
+.side a[aria-current],.side a:hover{background:#172c4b;color:#cce1ff;border-color:#91baff}
+button:not(.ghost){background:#94bdff;color:#081322}button:not(.ghost):hover{background:#bad4ff}
+:is(button,a,input,select):focus-visible{outline:3px solid #bad4ff;outline-offset:3px}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.stat{container-type:inline-size}.stat strong{font-size:clamp(1rem,11cqi,1.8rem)}

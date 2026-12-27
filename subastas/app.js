@@ -2,6 +2,7 @@ const base='https://ljcfedyosstsnodrzcuy.supabase.co/functions/v1/rois-sales/';
 const $=s=>document.querySelector(s),query=new URLSearchParams(location.search);
 const role=location.pathname.startsWith('/administracion')?'admin':location.pathname.startsWith('/puja')?'practice':query.get('acceso')==='socios'?'partner':'guest';
 const labels={admin:'Administración',practice:'Puja de práctica',partner:'Panel de socios',guest:'Subastas privadas'};
+document.querySelectorAll('#gate nav a')[['guest','practice','partner','admin'].indexOf(role)].setAttribute('aria-current','page');
 const lengths={admin:10,partner:8,practice:6,guest:10};
 const n=lengths[role],key='rois.sales.'+role;
 let token=sessionStorage.getItem(key);
@@ -83,7 +84,7 @@ async function ops(tab,form,revision){
    try{await ops(tab,Array.from(new FormData(e.target)),result.revision)}catch(err){alert(err.message)}
   };
  };
- frame.srcdoc=result.html;
+ frame.srcdoc=result.html.replace('</head>', '<link rel="stylesheet" href="/subastas/operacion.css"></head>');
  host.replaceChildren(frame);
 }
 async function open(){
@@ -94,7 +95,7 @@ async function open(){
    $('#menu').hidden=false;
    const link=$('[data-tab="'+(['subastas','invitaciones','panel','contenido'].includes(view)?view:'resumen')+'"]');link.setAttribute('aria-current','page');
    if(view==='contenido'){
-    const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css';document.head.append(css);
+    const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=azul';document.head.append(css);
     host.id='content-web';
     const {mountContentWeb}=await import('./content-web.js');
     return await mountContentWeb(host,{t:es=>es,auth});
@@ -102,7 +103,7 @@ async function open(){
    if(['resumen','usuarios','membresias','finanzas'].includes(view))return await ops(view);
   }
   if(role==='partner'||(admin&&view==='panel'))return await panel();
-  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js':'./coleccion.js');
+  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=azul':'./coleccion.js?v=azul');
   await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>go('panel'),id=>go('invitaciones',id),query.get('lote'));
  }catch(err){host.textContent='No se pudo cargar el panel. '+err.message}
 }

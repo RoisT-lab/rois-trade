@@ -6,8 +6,8 @@ const minimum=l=>l.top?l.top+l.step:l.opening;
 export function mount(host,token,admin=false,practice=false,guest=false,openPanel,invite){
  const box=document.createElement('div');host.replaceChildren(box);
  const root=box.attachShadow({mode:'open'});
- root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css"><main>
- <header><div><img src="/subastas/rois.svg" alt="ROIS TRADE" width="184" style="display:block;max-width:100%;height:auto;margin-bottom:24px"><small>${practice?'COLECCIONISTA · PRUEBA':'VENTA PRIVADA'}</small><h1>Galería privada</h1></div>
+ root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=azul"><main>
+ <header><div><small>${practice?'COLECCIONISTA · PRUEBA':'VENTA PRIVADA'}</small><h1>Galería privada</h1></div>
  <div class="actions">${admin?'<button id="panel">Panel privado</button>':''}${practice||guest?'<button id="exit">Salir</button>':''}<button id="refresh">Actualizar</button></div></header>
  <div id="practice-tools"></div><p id="message" role="status">Consultando la colección…</p><div id="gallery"></div>
  <dialog aria-labelledby="title"></dialog></main>`;
@@ -39,7 +39,7 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   const shared=data.lots.find(l=>l.phase==='practice'&&phase(l)==='En puja');
   if(admin){
    el('#panel').textContent='Panel '+data.brand;
-   el('#practice-tools').innerHTML=`<section style="margin-top:20px;border:1px solid #d2b88c77;border-radius:12px;background:#192522">
+   el('#practice-tools').innerHTML=`<section>
      <small>PRUEBA COMPARTIDA · SIN COBROS</small><h3>${esc(data.practiceName)}</h3>
      <p>Salida $300,000 MXN · Incremento $5,000 MXN. Cada invitado puja con su propio código en la misma sala.</p>
      ${shared?`<b data-time="${shared.id}"></b><div class="actions"><button class="gold" id="invite">Generar invitaciones</button><button id="stop">Finalizar prueba</button></div>`:
@@ -94,7 +94,7 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   selected=l;
   const titles={startPractice:'Iniciar prueba',stopPractice:'Finalizar prueba',edit:'Preparar lote',publish:'Publicar venta',cancel:'Cancelar venta',history:'Registro de pujas',bid:'Hacer oferta'};
   dialog.innerHTML=`<form><small>${esc(b.name)}</small><h2 id="title">${titles[op]}</h2>
-  ${op==='startPractice'?`<p>El reloj empieza al confirmar. Después podrás generar un código por participante. Las ofertas no generan cargos.</p><label>Duración en minutos<select name="minutes" style="background:#1a2022;color:white;padding:10px;margin-left:10px"><option>15</option><option selected>30</option><option>60</option><option>120</option></select></label>`:op==='stopPractice'?'<p>Se cerrarán las pujas y los códigos dejarán de funcionar. Se conservará el historial de la prueba.</p>':op==='edit'?`<label>Unidad y condición verificadas<input name="unit" maxlength="100" required value="${esc(b.unit)}" placeholder="Referencia, estado y kilometraje"></label>
+  ${op==='startPractice'?`<p>El reloj empieza al confirmar. Después podrás generar un código por participante. Las ofertas no generan cargos.</p><label>Duración en minutos<select name="minutes" style="background:#0d141f;color:white;padding:10px;margin-left:10px"><option>15</option><option selected>30</option><option>60</option><option>120</option></select></label>`:op==='stopPractice'?'<p>Se cerrarán las pujas y los códigos dejarán de funcionar. Se conservará el historial de la prueba.</p>':op==='edit'?`<label>Unidad y condición verificadas<input name="unit" maxlength="100" required value="${esc(b.unit)}" placeholder="Referencia, estado y kilometraje"></label>
   <div class="pair"><label>Salida en MXN<input name="opening" type="number" min="1" max="999999999" required value="${l?.opening||''}"></label><label>Incremento en MXN<input name="step" type="number" min="1" max="999999999" required value="${l?.step||''}"></label></div>
   <label>Inicio · hora local<input name="starts" type="datetime-local" required value="${local(l?.starts)}"></label><label>Cierre · hora local<input name="ends" type="datetime-local" required value="${local(l?.ends)}"></label>
   <label>Condiciones de venta<textarea name="terms" required minlength="10" maxlength="2500" placeholder="Impuestos, entrega, vigencia y adjudicación">${esc(l?.terms)}</textarea></label>`:
