@@ -1,6 +1,6 @@
 // ROIS TRADE · Widget de Scriptable para iPhone
 const store='roistrade.widget.v1'
-const url='https://roistrade.com/administracion/#actividad'
+const url='https://roistrade.com/app/#actividad'
 let key=Keychain.contains(store)?Keychain.get(store):''
 if(!config.runsInWidget){
  const a=new Alert()

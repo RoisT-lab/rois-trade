@@ -60,7 +60,7 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
     <textarea readonly aria-label="Invitación para copiar"></textarea>
     <div class="actions"><button class="gold" id="copy">Copiar invitación</button><button id="hide">Ocultar enlace</button></div>`;
    const note=el('textarea');
-   note.value='ROIS TRADE · '+(practice?'Simulación sin cobros.':'Subasta privada.')+' Activa tu llave personal. No reenvíes el enlace.\n'+location.origin+'/invitacion/#activar='+result.activation;
+   note.value='ROIS TRADE · '+(practice?'Simulación sin cobros.':'Subasta privada.')+' Activa tu llave personal. No reenvíes el enlace.\n'+location.origin+'/coleccionistas/#activar='+result.activation;
    if(navigator.share){
     const share=document.createElement('button');share.className='gold';share.textContent='Compartir invitación';
     share.onclick=async()=>{try{await navigator.share({title:'Invitación privada · ROIS TRADE',text:note.value})}catch(e){if(e.name!=='AbortError')status.textContent='Usa Copiar invitación para compartirla.'}};

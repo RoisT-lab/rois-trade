@@ -1,9 +1,9 @@
 import {access} from './llaves.js';
 const base='https://ljcfedyosstsnodrzcuy.supabase.co/functions/v1/rois-sales/';
 const $=s=>document.querySelector(s),query=new URLSearchParams(location.search);
-const role=location.pathname.startsWith('/administracion')?'admin':location.pathname.startsWith('/puja')?'practice':query.get('acceso')==='socios'?'partner':'guest';
+const role=location.pathname.startsWith('/app/')?'admin':location.pathname.startsWith('/coleccionistas/')?(query.get('modo')==='practica'?'practice':'guest'):'partner';
 const labels={admin:'Administración',practice:'Puja de práctica',partner:'Panel de socios',guest:'Subastas privadas'};
-document.querySelectorAll('#gate nav a')[['guest','practice','partner','admin'].indexOf(role)].setAttribute('aria-current','page');
+document.querySelector('#gate [data-role='+role+']')?.setAttribute('aria-current','page');
 const key='rois.sales.'+role;
 const invite=role==='guest'?new URLSearchParams(location.hash.slice(1)).get('activar'):null;
 if(invite){history.replaceState(null,'',location.pathname+location.search);sessionStorage.removeItem(key)}
@@ -21,10 +21,10 @@ const auth=async(path,data={})=>{
 };
 async function exit(){
  sessionStorage.removeItem(key);
- try{await auth('logout')}finally{location.replace(role==='admin'?'/administracion/subastas/':location.pathname+(role==='partner'?'?acceso=socios':''))}
+ try{await auth('logout')}finally{location.replace(role==='admin'?'/app/':role==='partner'?'/subastas/?acceso=socios':role==='practice'?'/coleccionistas/?modo=practica':'/coleccionistas/')}
 }
 $('#logout').onclick=exit;
-const go=(view,id)=>{const q=new URLSearchParams({vista:view});if(id)q.set('lote',id);location.href='/administracion/subastas/?'+q};
+const go=(view,id)=>{const q=new URLSearchParams({vista:view});if(id)q.set('lote',id);location.href='/app/?'+q};
 async function panel(){
  const reg=await navigator.serviceWorker.register('/triumph/bridge.js',{scope:'/triumph/'});
  const sw=reg.installing||reg.waiting||reg.active;
@@ -72,7 +72,7 @@ async function open(){
  const admin=role==='admin',view=query.get('vista')||'inicio';
  try{
   if(admin){
-   const {manage}=await import('./gestion.js?v=avisos');
+   const {manage}=await import('./gestion.js?v=separate1');
    if(await manage(host,view,auth))return;
    if(view==='contenido'){
     const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=mobile1';document.head.append(css);
@@ -83,7 +83,7 @@ async function open(){
    if(['resumen','usuarios','membresias','finanzas'].includes(view))return await ops(view);
   }
   if(role==='partner'||(admin&&view==='demostracion'))return await panel();
-  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=llave1':'./coleccion.js?v=mobile1');
+  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=separate1':'./coleccion.js?v=mobile1');
   await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>{const q=new URLSearchParams(location.search);q.set('vista','panel');location.search=q},id=>go('invitaciones',id),query.get('lote'));
  }catch(err){host.textContent='No se pudo cargar el panel. '+err.message}
 }
@@ -93,6 +93,6 @@ async function gateAccess(){
   token=result.token;sessionStorage.setItem(key,token);open();
  }});
 }
-if(token)auth('session').then(open).catch(gateAccess);
+if(token)auth('session').then(s=>{if(s.role===role)return open();sessionStorage.removeItem(key);token=null;gateAccess()}).catch(gateAccess);
 else gateAccess();
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});

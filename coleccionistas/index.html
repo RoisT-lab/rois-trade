@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<link rel="icon" href="/assets/rois-trade-institutional-20260913.png"><title>Coleccionistas · ROIS TRADE</title><link rel="stylesheet" href="/subastas/sala.css?v=azul">
+<link rel="stylesheet" href="/subastas/llaves.css"><script src="/subastas/webauthn.js"></script><script type="module" src="/subastas/app.js?v=separate1"></script><meta name="theme-color" content="#080c13"><link rel="stylesheet" href="/subastas/movil.css?v=1"><link rel="manifest" href="/coleccionistas/manifest.webmanifest"><link rel="apple-touch-icon" href="/coleccionistas/icon-180.png"><meta name="apple-mobile-web-app-title" content="ROIS Puja"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+#gate .add{font-size:15px;color:#bcd8ff;margin-top:16px;max-width:380px}
+.add summary{cursor:pointer;min-height:44px;padding:11px 0}
+#gate nav{display:flex;flex-wrap:wrap}
+#gate nav a{flex:auto;text-align:center}
+@media(max-width:790px){#gate nav{order:0}#gate .add{order:3;margin-top:0}}
+@media(display-mode:standalone){.add{display:none}}
+</style></head>
+<body>
+<header><a href="/coleccionistas/"><img src="/assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE"></a>
+<div id="session" hidden><button id="logout">Cerrar sesión</button></div></header>
+<main id="gate">
+<section><p class="tag">ROIS TRADE &nbsp; / &nbsp; COLECCIONISTAS</p>
+<h1 id="title">Coleccionistas</h1><p id="hint"></p>
+<nav aria-label="Subastas"><a data-role="guest" href="/coleccionistas/">Subasta privada</a><a data-role="practice" href="/coleccionistas/?modo=practica">Práctica</a></nav><details class="add"><summary>Instalar ROIS Puja en mi iPhone</summary>En Safari, toca Compartir y luego Agregar a pantalla de inicio. Si aparece Abrir como app web, actívalo. Toca Agregar.</details>
+</section>
+<form id="form" autocomplete="off">Preparando acceso…</form></main>
+
+<div id="workspace" hidden></div><script>
+if(navigator.standalone)document.querySelector('.add').hidden=true;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

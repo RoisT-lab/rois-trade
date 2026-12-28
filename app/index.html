@@ -1,63 +1,28 @@
 <!doctype html>
-<html lang="es-MX">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080c13">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<link rel="icon" href="/assets/rois-trade-institutional-20260913.png"><title>Administración · ROIS TRADE</title><link rel="stylesheet" href="/subastas/sala.css?v=azul">
+<link rel="stylesheet" href="/subastas/llaves.css"><script type="module" src="/subastas/app.js?v=separate1"></script><link rel="stylesheet" href="/subastas/gestion.css?v=2"><meta name="theme-color" content="#080c13"><link rel="stylesheet" href="/subastas/movil.css?v=1"><style>#form label{display:block;margin-top:16px}#form input[type=password]{letter-spacing:normal;text-align:left}#form input[name=code]{letter-spacing:.35em}#form button{cursor:pointer}</style><link rel="manifest" href="/app/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/icon-180.png"><meta name="apple-mobile-web-app-title" content="ROIS Admin"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ROIS TRADE">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="/app/manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="/app/icon-180.png">
-<link rel="icon" href="/app/icon-192.png">
-<title>ROIS TRADE</title>
 <style>
-*{box-sizing:border-box}html{background:#080c13;color-scheme:dark}
-body{margin:0;min-height:100svh;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 90% 0,#173054,transparent 50%),#080c13;color:#f1f4fa}
-main{max-width:540px;margin:auto;padding:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
-header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff21;padding-bottom:10px;margin-bottom:26px}header img{width:168px;margin-left:-17px}
-h1{font-size:clamp(29px,7vw,36px);letter-spacing:-.045em;margin:0 0 18px;font-weight:550}
-small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#bcd8ff}
-article{border:1px solid #476790;border-radius:18px;padding:18px;background:linear-gradient(135deg,#1e385e,#0e1a2d);margin-bottom:24px}
-h2{font-weight:600;font-size:20px;letter-spacing:-.025em;margin:0}
-ol{padding-left:23px;color:#dae6fa;font-size:15px;margin:12px 0 0}li+li{margin-top:8px}
-a{color:inherit;text-decoration:none;touch-action:manipulation}
-nav{display:grid;gap:10px}nav a{display:flex;align-items:center;gap:14px;min-height:68px;border-radius:15px;padding:14px;background:#101b2b;border:1px solid #2c3e56;font-weight:550}
-nav a:first-child{background:#a3c6ff;color:#081322}
-nav a:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 6px 0 auto}
-svg{display:inline-block;vertical-align:middle;height:23px;width:23px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-nav a:active{filter:brightness(1.25)}a:focus-visible{outline:3px solid #bad4ff}
-footer{font-size:14px;color:#aeb9ca;margin:22px 0}footer a{text-decoration:underline;display:inline-block;padding:12px 0}
-#offline{padding:12px;border-radius:12px;background:#472e19;color:#ffe6bf}
-@media(display-mode:standalone){article{display:none}}
-</style>
-</head>
-<body><main>
-<header><img src="/assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE"><small>Accesos</small></header>
-<article id="install">
-<h2>Instala ROIS TRADE en tu iPhone</h2>
-<ol><li>Abre esta página en <b>Safari</b>.</li>
-<li>Toca <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v13h16V9h-3"/></svg> <b>Compartir</b>. Si no aparece, toca el menú de tres puntos.</li>
-<li>Elige <b>Agregar a inicio</b> o <b>Añadir a pantalla de inicio</b>.</li>
-<li>Si aparece <b>Abrir como app web</b>, actívalo. Toca <b>Agregar</b>.</li></ol>
-</article>
-<h1>Elige tu acceso</h1>
-<p id="offline" role="status" hidden>Sin conexión. Conéctate a internet para abrir los paneles y consultar las pujas.</p>
-<nav aria-label="Paneles">
-<a href="/administracion/"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Administración</a>
-<a href="/subastas/"><svg viewBox="0 0 24 24"><path d="M3 21L13 11 M8 6L13 1 22 10 17 15Z M14 21H22"/></svg>Coleccionistas</a>
-<a href="/subastas/?acceso=socios"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m0-18q8 4 0 8m2 3q5 1 4 7"/></svg>Socios comerciales</a>
-<a href="/inmobiliario.html"><svg viewBox="0 0 24 24"><path d="M3 21H21 M5 21V3H15V21 M15 9H20V21 M9 7H11 M9 11H11 M9 15H11"/></svg>Inmuebles</a>
-<a href="/puja/"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg>Puja de práctica</a>
-</nav>
-<footer>Necesitas conexión para acceder a los paneles.</footer>
-</main>
-<script>
-if(navigator.standalone)document.querySelector('#install').hidden=true;
-const statusBar=document.querySelector('#offline');
-function connection(){statusBar.hidden=navigator.onLine}
-window.addEventListener('online',connection);window.addEventListener('offline',connection);connection();
-document.querySelector('nav').onclick=e=>{if(!navigator.onLine){e.preventDefault();connection();statusBar.scrollIntoView()}};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/app/sw.js',{scope:'/app/'});
+#gate .add{font-size:15px;color:#bcd8ff;margin-top:16px;max-width:380px}
+.add summary{cursor:pointer;min-height:44px;padding:11px 0}
+#gate nav{display:flex;flex-wrap:wrap}
+#gate nav a{flex:auto;text-align:center}
+@media(max-width:790px){#gate nav{order:0}#gate .add{order:3;margin-top:0}}
+@media(display-mode:standalone){.add{display:none}}
+</style></head>
+<body>
+<header><a href="/app/"><img src="/assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE"></a>
+<div id="session" hidden><button id="logout">Cerrar sesión</button></div></header>
+<main id="gate">
+<section><p class="tag">ROIS TRADE &nbsp; / &nbsp; ADMINISTRACIÓN</p>
+<h1 id="title">Administración</h1><p id="hint"></p>
+<details class="add"><summary>Instalar ROIS Admin en mi iPhone</summary>En Safari, toca Compartir y luego Agregar a pantalla de inicio. Si aparece Abrir como app web, actívalo. Toca Agregar.</details>
+</section>
+<form id="form" autocomplete="off">Preparando acceso…</form></main>
+<nav id="menu" hidden aria-label="Administración"></nav>
+<div id="workspace" hidden></div><script>
+if(navigator.standalone)document.querySelector('.add').hidden=true;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>

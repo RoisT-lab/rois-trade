@@ -1,5 +1,5 @@
 import {activity} from './actividad.js';
-const href=v=>'/administracion/subastas/?vista='+v;
+const href=v=>'/app/?vista='+v;
 const groups={inicio:'Inicio',subastas:'Subastas',invitaciones:'Invitaciones',inmuebles:'Inmuebles',panel:'Socios',gestion:'Gestión'};
 const internal={usuarios:'Usuarios',membresias:'Membresías',finanzas:'Finanzas',contenido:'Contenido',resumen:'Resumen interno'};
 const link=(v,title,detail)=>`<a class="route" href="${href(v)}"><strong>${title}</strong><span>${detail}</span></a>`;

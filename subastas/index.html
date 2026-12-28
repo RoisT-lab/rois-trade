@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<link rel="icon" href="/assets/rois-trade-institutional-20260913.png"><title>Subastas privadas · ROIS TRADE</title><link rel="stylesheet" href="/subastas/sala.css?v=azul">
-<link rel="stylesheet" href="/subastas/llaves.css"><script src="/subastas/webauthn.js"></script><script type="module" src="/subastas/app.js?v=llave1"></script><meta name="theme-color" content="#080c13"><link rel="stylesheet" href="/subastas/movil.css?v=1"><link rel="manifest" href="/app/manifest.webmanifest"><link rel="apple-touch-icon" href="/app/icon-180.png"><meta name="apple-mobile-web-app-title" content="ROIS TRADE"></head>
+<link rel="icon" href="/assets/rois-trade-institutional-20260913.png"><script>if(new URLSearchParams(location.search).get("acceso")!=="socios")location.replace("/coleccionistas/"+location.hash)</script><title>Socios · ROIS TRADE</title><link rel="stylesheet" href="/subastas/sala.css?v=azul">
+<link rel="stylesheet" href="/subastas/llaves.css"><script src="/subastas/webauthn.js"></script><script type="module" src="/subastas/app.js?v=separate1"></script><meta name="theme-color" content="#080c13"><link rel="stylesheet" href="/subastas/movil.css?v=1"></head>
 <body>
 <header><a href="/"><img src="/assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE"></a>
 <div id="session" hidden><button id="logout">Cerrar sesión</button></div></header>
 <main id="gate">
-<section><p class="tag">ROIS TRADE &nbsp; / &nbsp; VENTAS POR INVITACIÓN</p>
+<section><p class="tag">ROIS TRADE &nbsp; / &nbsp; SOCIOS COMERCIALES</p>
 <h1 id="title">Subastas privadas</h1><p id="hint"></p>
-<nav aria-label="Elegir acceso"><a href="/subastas/">Coleccionistas</a><a href="/puja/">Práctica</a><a href="/subastas/?acceso=socios">Socios</a><a href="/administracion/subastas/">Administración</a></nav>
+
 </section>
 <form id="form" autocomplete="off">Preparando acceso…</form></main>
 <nav id="menu" hidden aria-label="Administración"><a data-tab="subastas" href="/administracion/subastas/">Subastas</a><a data-tab="invitaciones" href="/administracion/subastas/?vista=invitaciones">Invitaciones</a><a data-tab="panel" href="/administracion/subastas/?vista=panel">Panel de socios</a><a data-tab="contenido" href="/administracion/subastas/?vista=contenido">Contenido</a><a data-tab="resumen" href="/administracion/">Administración general</a></nav>
-<div id="workspace" hidden></div><script>if(navigator.standalone||matchMedia("(display-mode: standalone)").matches){const home=document.querySelector("header a");home.href="/app/";home.setAttribute("aria-label","Volver a los accesos de ROIS TRADE")}</script></body></html>
+<div id="workspace" hidden></div></body></html>
