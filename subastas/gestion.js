@@ -1,10 +1,10 @@
 import {activity} from './actividad.js';
 const href=v=>'/app/?vista='+v;
-const groups={inicio:'Inicio',subastas:'Subastas',invitaciones:'Invitaciones',inmuebles:'Inmuebles',panel:'Socios',gestion:'Gestión'};
+const groups={inicio:'Inicio',subastas:'Subastas',invitaciones:'Invitaciones',inmuebles:'Activos estratégicos',panel:'Socios',gestion:'Gestión'};
 const internal={usuarios:'Usuarios',membresias:'Membresías',finanzas:'Finanzas',contenido:'Contenido',resumen:'Resumen interno'};
 const link=(v,title,detail)=>`<a class="route" href="${href(v)}"><strong>${title}</strong><span>${detail}</span></a>`;
 const title=(tag,name)=>`<p class="tag">${tag}</p><h1>${name}</h1>`;
-const realEstate=[['compra','Compradores','Zona, presupuesto y requisitos de búsqueda.'],['venta','Propietarios','Ubicación y características del inmueble en venta.'],['proyecto','Desarrolladores','Datos del proyecto y ubicación.']];
+const realEstate=[['compra','Compradores','Criterios de búsqueda y atributos singulares.'],['venta','Propietarios','Características que distinguen al activo.'],['proyecto','Desarrolladores','Descripción del proyecto y su singularidad.']];
 export async function manage(host,view,auth){
  const nav=document.querySelector('#menu');
  const current=Object.hasOwn(internal,view)?'gestion':view==='demostracion'?'panel':view;
@@ -32,7 +32,7 @@ export async function manage(host,view,auth){
   return true;
  }
  if(view==='inmuebles'){
-  desk.innerHTML=title('SECTOR INMOBILIARIO','Solicitudes inmobiliarias')+'<p>Comparte el formulario adecuado. El interesado debe enviar la solicitud por correo a contacto@roistrade.com para que el equipo la reciba.</p><div class="routes">'+realEstate.map(([type,name,desc])=>`<section><h2>${name}</h2><p>${desc}</p><div><a href="/contacto.html?tipo=${type}" target="_blank" rel="noopener">Abrir formulario →</a><button type="button">Copiar enlace</button></div></section>`).join('')+'</div><p id="notice" role="status"></p>';
+  desk.innerHTML=title('ACTIVOS ESTRATÉGICOS','Solicitudes privadas')+'<p>Comparte el formulario adecuado. El interesado debe enviar la solicitud por correo a contacto@roistrade.com para que el equipo la reciba.</p><div class="routes">'+realEstate.map(([type,name,desc])=>`<section><h2>${name}</h2><p>${desc}</p><div><a href="/contacto.html?tipo=${type}" target="_blank" rel="noopener">Abrir formulario →</a><button type="button">Copiar enlace</button></div></section>`).join('')+'</div><p id="notice" role="status"></p>';
   desk.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
    const url=b.previousElementSibling.href;
    try{await navigator.clipboard.writeText(url);desk.querySelector('#notice').textContent='Enlace copiado · '+b.closest('section').querySelector('h2').textContent}
@@ -45,7 +45,7 @@ export async function manage(host,view,auth){
  `<section class="activity"><div class="bar"><h2>Subastas privadas</h2><button id="reload">Actualizar</button></div><div id="counts" role="status"></div><div id="closing"></div></section><div class="routes">`+
  link('subastas','Lotes y pujas','Preparar lotes, publicar ventas o iniciar una prueba.')+
  link('invitaciones','Invitaciones','Crear enlaces personales y revisar accesos.')+
- link('panel','Socios comerciales','Registrar socios, crear colecciones y añadir piezas.')+link('inmuebles','Sector inmobiliario','Compartir formularios de compra, venta y proyectos.')+'</div>';
+ link('panel','Socios comerciales','Registrar socios, crear colecciones y añadir piezas.')+link('inmuebles','Activos estratégicos','Compartir formularios de compra, venta y proyectos.')+'</div>';
  const btn=desk.querySelector('button'),counts=desk.querySelector('#counts'),closing=desk.querySelector('#closing');
  async function refresh(){
   btn.disabled=true;counts.textContent='Consultando actividad…';closing.replaceChildren();

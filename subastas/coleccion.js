@@ -6,7 +6,7 @@ const minimum=l=>l.top?l.top+l.step:l.opening;
 export function mount(host,token,admin=false,practice=false,guest=false,openPanel,invite){
  const box=document.createElement('div');host.replaceChildren(box);
  const root=box.attachShadow({mode:'open'});
- root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=mobile1"><main>
+ root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=salon2"><main>
  <header><div><small>${practice?'COLECCIONISTA · PRUEBA':'VENTA PRIVADA'}</small><h1>Galería privada</h1></div>
  <div class="actions">${admin?'<button id="panel">Panel privado</button>':''}<button id="refresh">Actualizar</button></div></header>
  <div id="filter"></div><div id="practice-tools"></div><p id="message" role="status">Consultando la colección…</p><div id="gallery"></div>

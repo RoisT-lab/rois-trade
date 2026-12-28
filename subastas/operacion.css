@@ -22,3 +22,9 @@ button:not(.ghost){background:#94bdff;color:#081322}button:not(.ghost):hover{bac
  .panel,.hero{padding:15px;border-radius:14px}.hero h1{font-size:28px}
 }
 @media(max-width:760px){.frame.layout{width:100%;padding:8px}.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}}
+
+:root{--bg:#070e19;--panel:#0c1522;--panel-light:#111b29;--line:#dcc9ad42;--text:#f4efe6;--blue:#e2c5a0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em}
+button:not(.ghost){background:#f4efe6;color:#070e19}
+button:not(.ghost):hover{background:#e2c5a0}
+.side a[aria-current],.side a:hover{background:#282522;color:#e2c5a0;border-color:#dcc9ad42}

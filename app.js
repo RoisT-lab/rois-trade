@@ -3,7 +3,7 @@ const roisBuild = "20260918-incubation";
 const sponsorshipLevelsStorageKey = "rois_sponsorship_levels_v1";
 const roisSponsorshipFeeRate = 0.3;
 const ROIS_CREATIVE_FEE_RATE = 0.30;
-const roisLegalEntity = "IntelliQuant S.A.P.I. de C.V.";
+const roisLegalEntity = "ROIS TRADE";
 const athleteAnnualExemptEmails = [];
 const athleteAnnualFeeAmount = 2500;
 const scoutCommissionAmount = 500;
@@ -8269,7 +8269,7 @@ function athleteGate(panelId, title, subtitle) {
 function athleteTermsBlock(athlete) {
   return `
     <div class="terms-box">
-      <p><strong>Entidad operadora.</strong> La plataforma ROIS es operada comercialmente por ${roisLegalEntity}. Al aceptar estos terminos, el deportista reconoce que ROIS estructura, negocia y administra oportunidades comerciales de patrocinio, representacion y seguimiento operativo con empresas patrocinadoras.</p>
+      <p><strong>Entidad operadora.</strong> Al aceptar estos terminos, el deportista reconoce que ROIS estructura, negocia y administra oportunidades comerciales de patrocinio, representacion y seguimiento operativo con empresas patrocinadoras.</p>
       <p><strong>Representacion y no elusion.</strong> Las solicitudes, contactos, patrocinadores, negociaciones, briefings, contratos y pagos generados a partir de ROIS deberan gestionarse por la plataforma. El deportista no podra cerrar directa o indirectamente con empresas presentadas por ROIS sin autorizacion escrita.</p>
       <p><strong>Uso de imagen y entregables.</strong> El deportista autoriza a ROIS a presentar su perfil, resultados, entrenamientos, fotografias, videos y propuesta comercial a empresas interesadas. Cada patrocinio definira entregables permitidos, cuidando que no afecten el rendimiento, calendario competitivo ni preparacion deportiva.</p>
       <p><strong>Tarjetas, tickets y facturacion.</strong> Cuando una empresa asigne recursos, tarjetas o presupuestos operativos, el deportista debera conservar tickets, facturas y comprobantes, facturar conforme a las instrucciones contractuales de cada patrocinador y subir evidencia mensual en ROIS.</p>
@@ -8278,7 +8278,7 @@ function athleteTermsBlock(athlete) {
     </div>
     <label class="check-option" style="grid-column:1/-1">
       <input name="terms_accepted" type="checkbox" ${athlete?.terms_accepted ? "checked" : ""} required>
-      <span>Acepto los terminos operativos, comerciales y de representacion de ROIS / ${roisLegalEntity}.</span>
+      <span>Acepto los terminos operativos, comerciales y de representacion de ROIS TRADE.</span>
     </label>
   `;
 }
@@ -13030,7 +13030,7 @@ function athleteStripePaymentInfo(athlete) {
     `${founder ? "Plataforma / etapa" : "Categoria"}: ${athlete.primary_platform || athlete.stage || athlete.category || "Por definir"}.`,
     `Base: ${athlete.city || athlete.location || "Por confirmar"}.`,
     `Ticket mensual sugerido: $${monthly.toLocaleString("es-MX")} MXN.`,
-    `Operacion sujeta a contrato de patrocinio y representacion gestionado por ROIS / ${roisLegalEntity}.`
+    `Operacion sujeta a contrato de patrocinio y representacion gestionado por ROIS TRADE.`
   ].join(" ");
   return {
     name,
@@ -17107,7 +17107,7 @@ function registrationFields(type) {
         </div>
         <label class="check-option">
           <input name="guardian_consent" type="checkbox">
-          <span>Declaro ser madre, padre o tutor legal del deportista menor de edad y autorizo la creacion de su cuenta ROIS, el tratamiento de sus datos deportivos y el contacto de IntelliQuant S.A.P.I. de C.V. para validar documentacion antes de cualquier patrocinio.</span>
+          <span>Declaro ser madre, padre o tutor legal del deportista menor de edad y autorizo la creacion de su cuenta ROIS, el tratamiento de sus datos deportivos y el contacto de ROIS TRADE para validar documentacion antes de cualquier patrocinio.</span>
         </label>
       </div>
       <div class="registration-note" style="grid-column:1/-1">
@@ -17116,7 +17116,7 @@ function registrationFields(type) {
       </div>
       <label class="check-option" style="grid-column:1/-1">
         <input name="terms" type="checkbox" required>
-        <span>Acepto las condiciones iniciales de ROIS e ${roisLegalEntity}: el perfil deportivo queda sujeto a revision, cualquier patrocinio debe gestionarse por la plataforma y, en caso de menores de edad, se requerira validacion de madre, padre o tutor legal antes de activar representacion comercial.</span>
+        <span>Acepto las condiciones iniciales de ROIS TRADE: el perfil deportivo queda sujeto a revision, cualquier patrocinio debe gestionarse por la plataforma y, en caso de menores de edad, se requerira validacion de madre, padre o tutor legal antes de activar representacion comercial.</span>
       </label>
       <button class="btn primary full" type="submit">Crear cuenta athlete</button>
     `;
@@ -17149,7 +17149,7 @@ function registrationFields(type) {
       </div>
       <label class="check-option" style="grid-column:1/-1">
         <input name="terms" type="checkbox" required>
-        <span>Acepto las condiciones iniciales de ROIS e ${roisLegalEntity}. Entiendo que cada postulacion solicita autorizaciones de datos independientes y que ROIS no garantiza oportunidades ni ingresos.</span>
+        <span>Acepto las condiciones iniciales de ROIS TRADE. Entiendo que cada postulacion solicita autorizaciones de datos independientes y que ROIS no garantiza oportunidades ni ingresos.</span>
       </label>
       <button class="btn primary full" type="submit">Crear mi perfil ROIS</button>
     `;
@@ -17440,7 +17440,7 @@ async function submitRegistrationLegacy(event) {
       if (signup.confirmed) {
         state.session = signup.session;
         saveSession(state.session);
-        await api.insert("terms_acceptances", { user_email: form.email.value, user_role: isMinor ? "athlete_minor_guardian" : "athlete", version: isMinor ? "athlete-minor-guardian-consent-v1-intelliquant" : "athlete-registration-v1-intelliquant", status: "accepted" });
+        await api.insert("terms_acceptances", { user_email: form.email.value, user_role: isMinor ? "athlete_minor_guardian" : "athlete", version: isMinor ? "athlete-minor-guardian-consent-v2-rois-trade" : "athlete-registration-v2-rois-trade", status: "accepted" });
         await api.upsertByEmail("user_profiles", {
           profile_id: state.session.authId || state.session.id,
           email: normalizedAccountEmail(form.email.value),
@@ -17503,7 +17503,7 @@ async function submitRegistrationLegacy(event) {
       if (signup.confirmed) {
         state.session = signup.session;
         saveSession(state.session);
-        await api.insert("terms_acceptances", { user_email: form.email.value, user_role: "athlete", version: "founder-registration-v1-intelliquant", status: "accepted" });
+        await api.insert("terms_acceptances", { user_email: form.email.value, user_role: "athlete", version: "founder-registration-v2-rois-trade", status: "accepted" });
         renderSession();
         renderAthlete();
         showView("athlete");
@@ -17617,7 +17617,7 @@ async function submitRegistration(event) {
       if (signup.confirmed) {
         state.session = signup.session;
         saveSession(state.session);
-        await api.insert("terms_acceptances", { user_email: form.email.value, user_role: isMinor ? "athlete_minor_guardian" : "athlete", version: isMinor ? "athlete-minor-guardian-consent-v1-intelliquant" : "athlete-registration-v1-intelliquant", status: "accepted" });
+        await api.insert("terms_acceptances", { user_email: form.email.value, user_role: isMinor ? "athlete_minor_guardian" : "athlete", version: isMinor ? "athlete-minor-guardian-consent-v2-rois-trade" : "athlete-registration-v2-rois-trade", status: "accepted" });
         await api.upsertByEmail("user_profiles", {
           profile_id: state.session.authId || state.session.id,
           email: normalizedAccountEmail(form.email.value),
@@ -17680,7 +17680,7 @@ async function submitRegistration(event) {
       if (signup.confirmed) {
         state.session = signup.session;
         saveSession(state.session);
-        await api.insert("terms_acceptances", { user_email: form.email.value, user_role: "founder", version: "founder-registration-v1-intelliquant", status: "accepted" });
+        await api.insert("terms_acceptances", { user_email: form.email.value, user_role: "founder", version: "founder-registration-v2-rois-trade", status: "accepted" });
         await api.upsertByEmail("user_profiles", {
           profile_id: state.session.authId || state.session.id,
           email: normalizedAccountEmail(form.email.value),

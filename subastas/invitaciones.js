@@ -4,7 +4,7 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
  const box=document.createElement('div');
  host.replaceChildren(box);
  const root=box.attachShadow({mode:'open'});
- root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=mobile1"><style>
+ root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=salon2"><style>
  select{width:100%;font:inherit;background:#0d141f;color:inherit;padding:12px;border:1px solid #ffffff50;border-radius:7px}
  .row{border-top:1px solid var(--line);padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .row strong{overflow-wrap:anywhere;font-size:16px}.row div{min-width:0}h2{margin:20px 0}

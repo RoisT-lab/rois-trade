@@ -11,7 +11,7 @@ let token=sessionStorage.getItem(key);
 const host=$('#workspace'),gate=$('#gate');
 document.title=labels[role]+' · ROIS TRADE';
 $('#title').textContent=labels[role];
-$('#hint').textContent={admin:'Acceso exclusivo para administración.',guest:'Elige la llave correspondiente a tu invitación.',partner:'Consulta y gestiona tu colección privada.',practice:'Simula una subasta durante 15 minutos, sin cobros ni compromiso de compra.'}[role];
+$('#hint').textContent={admin:'Acceso restringido al equipo de ROIS TRADE.',guest:'Elige la llave correspondiente a tu invitación.',partner:'Consulta y gestiona tu colección privada.',practice:'Simula una subasta durante 15 minutos, sin cobros ni compromiso de compra.'}[role];
 const auth=async(path,data={})=>{
  const res=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json','x-rois':token||''},body:JSON.stringify(data),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});
  const value=await res.json();
@@ -64,7 +64,7 @@ async function ops(tab,form,revision){
    try{await ops(tab,Array.from(new FormData(e.target)),result.revision)}catch(err){alert(err.message)}
   };
  };
- frame.srcdoc=result.html.replace('</head>', '<link rel="stylesheet" href="/subastas/operacion.css?v=mobile1"></head>');
+ frame.srcdoc=result.html.replace('</head>', '<link rel="stylesheet" href="/subastas/operacion.css?v=salon2"></head>');
  host.replaceChildren(frame);
 }
 async function open(){
@@ -72,7 +72,7 @@ async function open(){
  const admin=role==='admin',view=query.get('vista')||'inicio';
  try{
   if(admin){
-   const {manage}=await import('./gestion.js?v=separate1');
+   const {manage}=await import('./gestion.js?v=salon2');
    if(await manage(host,view,auth))return;
    if(view==='contenido'){
     const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=mobile1';document.head.append(css);
@@ -83,7 +83,7 @@ async function open(){
    if(['resumen','usuarios','membresias','finanzas'].includes(view))return await ops(view);
   }
   if(role==='partner'||(admin&&view==='demostracion'))return await panel();
-  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=separate1':'./coleccion.js?v=mobile1');
+  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=salon2':'./coleccion.js?v=salon2');
   await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>{const q=new URLSearchParams(location.search);q.set('vista','panel');location.search=q},id=>go('invitaciones',id),query.get('lote'));
  }catch(err){host.textContent='No se pudo cargar el panel. '+err.message}
 }

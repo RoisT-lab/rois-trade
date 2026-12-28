@@ -72,3 +72,6 @@ input[type=checkbox]{width:19px;height:19px;flex:none}
  .fr-form-grid{grid-template-columns:1fr}.contact main{gap:28px}
 }
 @media(max-width:375px){.actions{gap:8px}.actions .cta{width:100%}.actions .quiet{margin:auto}}
+
+.front h1{font-size:clamp(48px,5.8vw,116px)}
+@media(max-width:700px){.front h1{font-size:9.6vw}header nav{font-size:clamp(12px,3.2vw,14px);gap:6px}}
