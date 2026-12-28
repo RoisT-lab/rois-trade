@@ -87,8 +87,9 @@ async function open(){
   await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>{const q=new URLSearchParams(location.search);q.set('vista','panel');location.search=q},id=>go('invitaciones',id),query.get('lote'));
  }catch(err){host.textContent='No se pudo cargar el panel. '+err.message}
 }
-function gateAccess(){
- access({role,auth,invite,activated:result=>{
+async function gateAccess(){
+ const render=role==='admin'?(await import('./autenticacion.js')).adminGate:access;
+ render({role,auth,invite,activated:result=>{
   token=result.token;sessionStorage.setItem(key,token);open();
  }});
 }
