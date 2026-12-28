@@ -51,7 +51,8 @@ async function open(){
  const admin=role==='admin',view=query.get('vista')||'inicio';
  try{
   if(admin){
-   const {manage}=await import('./gestion.js?v=priv4');
+   const {manage}=await import('./gestion.js?v=gestion5');
+   if(view==='membresias'){location.replace('/app/?vista=gestion');return}
    if(await manage(host,view,auth))return;
    if(view==='contenido'){
     const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=mobile1';document.head.append(css);
@@ -59,7 +60,7 @@ async function open(){
     const {mountContentWeb}=await import('./content-web.js');
     return await mountContentWeb(host,{t:es=>es,auth});
    }
-   if(['resumen','usuarios','membresias','finanzas'].includes(view))return await ops(view);
+   if(['resumen','usuarios','finanzas'].includes(view))return await ops(view);
   }
   if(role==='partner'){
    await auth('panel',{});
