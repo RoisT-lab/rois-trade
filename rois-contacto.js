@@ -1,6 +1,6 @@
 (() => {
  const field=document.querySelector('#motivo');
- const tips={invitacion:'¿Qué tipo de piezas te interesa coleccionar?',coleccion:'¿Qué pieza quieres presentar y en qué estado se encuentra?',compra:'¿En qué zona buscas y cuál es tu presupuesto?',venta:'¿Qué inmueble quieres vender y en qué zona se encuentra?',proyecto:'¿Qué proyecto representas y dónde se ubica?',soporte:'¿En qué paso necesitas ayuda?'};
+ const tips={invitacion:'¿Qué tipo de piezas te interesa coleccionar?',coleccion:'¿Qué pieza o colección quieres presentar?',compra:'¿Qué tipo de propiedad buscas y en qué zona?',venta:'¿Qué tipo de inmueble vendes y en qué zona?',proyecto:'¿Qué tipo de proyecto quieres presentar?',soporte:'¿En qué paso necesitas ayuda?'};
  const param=new URLSearchParams(location.search).get('tipo');
  if(Object.hasOwn(tips,param))field.value=param;
  const update=()=>document.querySelector('#detalle').textContent=tips[field.value]+' *';

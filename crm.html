@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROIS TRADE | CRM</title>
+  <meta name="rois-build" content="20261227-privadas-v2" />
+  <meta name="description" content="Participa en subastas privadas de piezas de lujo por invitación. Consulta o presenta una propiedad y contacta al equipo inmobiliario de ROIS TRADE.">
+    <link rel="stylesheet" href="./styles.css?v=20260914-agent-workflow" />
+  <link rel="stylesheet" href="./brand.css?v=20260914-agent-workflow" />
+  <link rel="stylesheet" href="./research.css?v=20260915-copy-links" />
+  <link rel="stylesheet" href="./incubation.css?v=20260918" />
+<link rel="stylesheet" href="./fractional.css?v=20261007-fractional-v1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:title" content="ROIS TRADE | CRM">
+  <meta property="og:description" content="Participa en subastas privadas de piezas de lujo por invitación. Consulta o presenta una propiedad y contacta al equipo inmobiliario de ROIS TRADE.">
+  <meta property="og:image" content="https://roistrade.com/assets/rois-earth-connections-20260912.png">
+<link rel="stylesheet" href="/rois-public.css">
+</head>
+<body class="rois-dossier rois-incubation rois-research-only" data-active-view="home">
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="session-area" id="sessionArea">
+        <button class="btn subtle" type="button" data-open-login aria-label="Acceso al CRM">CRM</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="view active incubation-home fr-site" id="homeView" data-view="home" aria-label="Subastas privadas y bienes raíces">
+<section style="min-height:80vh;display:grid;place-content:center;justify-items:center;gap:28px"><a href="/"><img width="220" src="/assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE"></a><button class="btn" style="padding:16px 25px;color:white;background:#101f36;border:1px solid #708199" onclick="document.querySelector('#sessionArea button').click()">Acceso al CRM</button><a style="color:white" href="/">Volver al sitio</a></section></section>
+      <section class="view dashboard client-command-center-v1" id="clientView" data-view="client" data-client-panel="client-overview">
+        <div class="mobile-appbar" aria-label="Navegación móvil cliente">
+          <button class="mobile-avatar" type="button" data-mobile-menu="client" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false"><img src="./assets/rois-trade-institutional-20260913.png" alt="ROIS" /></button>
+          <button class="mobile-app-action" type="button" data-mobile-menu="client" aria-label="Abrir menú" aria-controls="clientSidebar" aria-expanded="false">&#9776;</button>
+        </div>
+        <button class="mobile-dash-toggle" type="button" data-mobile-menu="client" aria-label="Abrir menú de cliente" aria-controls="clientSidebar" aria-expanded="false">
+          <span></span><span></span><span></span>
+          <strong>Menú</strong>
+        </button>
+        <button class="mobile-nav-backdrop" type="button" data-close-mobile-menu aria-label="Cerrar menú" aria-hidden="true" hidden></button>
+        <div class="client-dashboard-cover-slot" id="clientDashboardCover"></div>
+        <aside class="sidebar" id="clientSidebar" aria-label="Cuenta y módulos empresariales">
+          <button class="mobile-menu-close" type="button" data-close-mobile-menu aria-label="Cerrar menú" aria-controls="clientSidebar">&times;</button>
+          <div class="client-sidebar-brand" aria-label="ROIS TRADE Commercial Intelligence">
+            <img src="./assets/rois-trade-institutional-20260913.png" alt="" aria-hidden="true" />
+            <span>Commercial Intelligence</span>
+          </div>
+          <nav class="side-nav" data-dashboard-nav="client" aria-label="Navegación empresarial">
+            <span class="side-nav-label" role="heading" aria-level="2">Centro de mando</span>
+            <button class="active" type="button" data-dashboard-target="client-overview" aria-current="page">Inicio</button>
+            <span class="side-nav-label" role="heading" aria-level="2">Ejecución comercial</span>
+            <button type="button" data-dashboard-target="client-opportunities">Oportunidades</button>
+            <button type="button" data-dashboard-target="client-applicants">Postulantes</button>
+            <button type="button" data-dashboard-target="client-scout-network">Red Scout</button>
+            <button type="button" data-dashboard-target="client-results">Resultados</button>
+            <span class="side-nav-label" role="heading" aria-level="2">Exploración estratégica</span>
+            <button type="button" data-dashboard-target="client-intelligence">Inteligencia</button>
+            <button type="button" data-dashboard-target="client-events">Eventos</button>
+            <button type="button" data-dashboard-target="client-sponsors">Mercado Corporativo</button>
+            <button type="button" data-dashboard-target="client-marketplace">Mercado de fichajes</button>
+            <button type="button" data-dashboard-target="client-founders">Creadores</button>
+            <span class="side-nav-label" role="heading" aria-level="2">Operación y cuenta</span>
+            <button type="button" data-dashboard-target="client-register">Registrar Evento</button>
+            <button type="button" data-dashboard-target="client-payments">Pagos</button>
+            <button type="button" data-dashboard-target="client-settings">Configuración</button>
+          </nav>
+        </aside>
+        <div class="workspace" data-dashboard="client">
+          <div class="workspace-head">
+            <div class="workspace-title">
+              <img class="company-session-logo" id="clientCompanyLogo" src="./assets/rois-trade-institutional-20260913.png" alt="" hidden />
+              <div>
+                <p class="eyebrow" id="clientAccountEyebrow">Empresa aprobada</p>
+                <h1 id="clientAccountName" data-no-translate>Panel cliente</h1>
+              </div>
+            </div>
+          </div>
+          <div class="kpis" id="clientKpis" role="region" aria-label="Indicadores ejecutivos" aria-live="polite"></div>
+          <section class="dash-section active" data-dashboard-panel="client-overview"></section>
+          <section class="dash-section" data-dashboard-panel="client-opportunities"></section>
+          <section class="dash-section" data-dashboard-panel="client-applicants"></section>
+          <section class="dash-section" data-dashboard-panel="client-scout-network"></section>
+          <section class="dash-section" data-dashboard-panel="client-results"></section>
+          <section class="dash-section" data-dashboard-panel="client-intelligence"></section>
+          <section class="dash-section" data-dashboard-panel="client-events"></section>
+          <section class="dash-section" data-dashboard-panel="client-sponsors"></section>
+          <section class="dash-section" data-dashboard-panel="client-marketplace"></section>
+          <section class="dash-section" data-dashboard-panel="client-founders"></section>
+          <section class="dash-section" data-dashboard-panel="client-register"></section>
+          <section class="dash-section" data-dashboard-panel="client-payments"></section>
+          <section class="dash-section" data-dashboard-panel="client-settings"></section>
+        </div>
+      </section>
+
+      <section class="view dashboard athlete-social" id="athleteView" data-view="athlete">
+        <div class="mobile-appbar" aria-label="Navegación móvil deportista">
+          <button class="mobile-avatar" type="button" data-mobile-menu="athlete" aria-label="Abrir menú"><img src="./assets/rois-trade-institutional-20260913.png" alt="ROIS" /></button>
+          <button class="mobile-app-action" type="button" data-mobile-menu="athlete" aria-label="Abrir menú">&#9776;</button>
+        </div>
+        <button class="mobile-dash-toggle" type="button" data-mobile-menu="athlete" aria-label="Abrir menú deportista">
+          <span></span><span></span><span></span>
+          <strong>Menú</strong>
+        </button>
+        <button class="mobile-nav-backdrop" type="button" data-close-mobile-menu aria-label="Cerrar menú"></button>
+        <aside class="sidebar">
+          <button class="mobile-menu-close" type="button" data-close-mobile-menu aria-label="Cerrar menú">&times;</button>
+          <div class="rois-sidebar-lockup">
+          <img class="rois-sidebar-identity" src="./assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE" />
+            <span class="rois-signature"><small>COMMERCIAL INTELLIGENCE</small></span>
+          </div>
+          <nav class="side-nav" data-dashboard-nav="athlete">
+            <button class="active" type="button" data-dashboard-target="athlete-profile">Perfil</button>
+            <button type="button" data-dashboard-target="athlete-opportunities">Oportunidades</button>
+            <button type="button" data-dashboard-target="athlete-applications">Mis postulaciones</button>
+            <button type="button" data-dashboard-target="athlete-income">Ingresos</button>
+            <button type="button" data-dashboard-target="athlete-notifications">Notificaciones</button>
+            <button type="button" data-dashboard-target="athlete-scouts">Scouts</button>
+            <button type="button" data-dashboard-target="athlete-results">Resultados</button>
+            <button type="button" data-dashboard-target="athlete-sponsor-deck">Sponsor Deck ROIS</button>
+            <button type="button" data-dashboard-target="athlete-growth">Impulso creativo</button>
+            <button type="button" data-dashboard-target="athlete-settings">Configuración</button>
+          </nav>
+        </aside>
+        <div class="workspace" data-dashboard="athlete">
+          <div class="workspace-head">
+            <div class="workspace-title">
+              <img class="company-session-logo dashboard-rois-logo" id="athleteProfileLogo" src="./assets/rois-trade-institutional-20260913.png" alt="ROIS" />
+              <div>
+                <p class="eyebrow" id="athleteAccountEyebrow">Perfil deportivo</p>
+                <h1 id="athleteAccountName" data-no-translate>ROIS HORIZON</h1>
+                <p class="horizon-workspace-caption" id="athleteProgramCaption" hidden>Programa deportivo élite de ROIS TRADE</p>
+              </div>
+            </div>
+          </div>
+          <div class="kpis" id="athleteKpis"></div>
+          <section class="dash-section active" data-dashboard-panel="athlete-profile"></section>
+          <section class="dash-section" data-dashboard-panel="athlete-opportunities"></section>
+          <section class="dash-section" data-dashboard-panel="athlete-applications"></section>
+          <section class="dash-section" data-dashboard-panel="athlete-income"></section>
+          <section class="dash-section" data-dashboard-panel="athlete-notifications"></section>
+          <section class="dash-section" data-dashboard-panel="athlete-scouts"></section>
+          <section class="dash-section" data-dashboard-panel="athlete-results"></section>
+          <section class="dash-section" data-dashboard-panel="athlete-sponsor-deck"></section>
+          <section class="dash-section" data-dashboard-panel="athlete-growth"></section>
+          <section class="dash-section" data-dashboard-panel="athlete-settings"></section>
+        </div>
+      </section>
+
+      <section class="view dashboard" id="commercialView" data-view="commercial">
+        <div class="mobile-appbar" aria-label="Navegaci&oacute;n m&oacute;vil comercial">
+          <button class="mobile-avatar" type="button" data-mobile-menu="commercial" aria-label="Abrir men&uacute;"><img src="./assets/rois-trade-institutional-20260913.png" alt="ROIS" /></button>
+          <button class="mobile-app-action" type="button" data-mobile-menu="commercial" aria-label="Abrir men&uacute;">&#9776;</button>
+        </div>
+        <button class="mobile-dash-toggle" type="button" data-mobile-menu="commercial" aria-label="Abrir men&uacute; comercial">
+          <span></span><span></span><span></span>
+          <strong>Men&uacute;</strong>
+        </button>
+        <button class="mobile-nav-backdrop" type="button" data-close-mobile-menu aria-label="Cerrar men&uacute;"></button>
+        <aside class="sidebar">
+          <button class="mobile-menu-close" type="button" data-close-mobile-menu aria-label="Cerrar men&uacute;">&times;</button>
+          <div class="rois-sidebar-lockup">
+          <img class="rois-sidebar-identity" src="./assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE" />
+            <span class="rois-signature"><small>COMMERCIAL INTELLIGENCE</small></span>
+          </div>
+          <nav class="side-nav" data-dashboard-nav="commercial">
+            <span class="side-nav-label" data-scout-only>Comercial</span>
+            <span class="side-nav-label" data-agent-only>MI ESPACIO DE TRABAJO</span>
+            <button class="active" type="button" data-dashboard-target="commercial-overview">Inicio</button>
+            <button type="button" data-scout-only data-dashboard-target="commercial-prospects">Registros</button>
+            <button type="button" data-agent-only data-dashboard-target="commercial-accounts">Cuentas</button>
+            <button type="button" data-agent-only data-dashboard-target="commercial-connections">Gestiones comerciales</button>
+            <button type="button" data-agent-only data-dashboard-target="commercial-proposals">Propuestas</button>
+            <button type="button" data-agent-tool data-agent-only data-dashboard-target="commercial-affinities">Relaciones por evaluar</button>
+            <button type="button" data-agent-tool data-agent-only data-dashboard-target="commercial-map">Vista por prioridad</button>
+            <button type="button" data-agent-tool data-agent-only data-dashboard-target="commercial-opportunities">Publicaciones</button>
+            <button type="button" data-agent-tool data-agent-only data-dashboard-target="commercial-market">Activos de la cuenta</button>
+            <button type="button" data-agent-tool data-agent-only data-dashboard-target="commercial-scouts">Participantes Scout</button>
+            <button type="button" data-agent-tool data-dashboard-target="commercial-missions">Misiones</button>
+            <button type="button" data-agent-tool data-agent-only data-dashboard-target="commercial-leads">Prospectos Scout</button>
+            <button type="button" data-agent-tool data-dashboard-target="commercial-followup">Seguimiento</button>
+            <button type="button" data-agent-only data-dashboard-target="commercial-results">Resultados</button>
+            <button type="button" data-agent-tool data-agent-only data-dashboard-target="commercial-activity">Historial</button>
+            <button type="button" data-dashboard-target="commercial-settings">Configuración</button>
+          </nav>
+        </aside>
+        <div class="workspace" data-dashboard="commercial">
+          <div class="workspace-head">
+            <div>
+              <p class="eyebrow">Operaci&oacute;n comercial ROIS</p>
+              <h1>Panel comercial</h1>
+            </div>
+          </div>
+          <section class="dash-section active" data-dashboard-panel="commercial-overview"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-prospects"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-followup"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-accounts"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-affinities"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-map"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-opportunities"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-market"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-proposals"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-connections"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-scouts"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-missions"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-leads"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-results"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-activity"></section>
+          <section class="dash-section" data-dashboard-panel="commercial-settings"></section>
+        </div>
+      </section>
+
+      <section class="view dashboard" id="adminView" data-view="admin">
+        <div class="mobile-appbar" aria-label="Navegación móvil administrador">
+          <button class="mobile-avatar" type="button" data-mobile-menu="admin" aria-label="Abrir menú"><img src="./assets/rois-trade-institutional-20260913.png" alt="ROIS" /></button>
+          <button class="mobile-app-action" type="button" data-mobile-menu="admin" aria-label="Abrir menú">&#9776;</button>
+        </div>
+        <button class="mobile-dash-toggle" type="button" data-mobile-menu="admin" aria-label="Abrir menú administrador">
+          <span></span><span></span><span></span>
+          <strong>Menú</strong>
+        </button>
+        <button class="mobile-nav-backdrop" type="button" data-close-mobile-menu aria-label="Cerrar menú"></button>
+        <aside class="sidebar">
+          <button class="mobile-menu-close" type="button" data-close-mobile-menu aria-label="Cerrar menú">&times;</button>
+          <div class="rois-sidebar-lockup">
+          <img class="rois-sidebar-identity" src="./assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE" />
+            <span class="rois-signature"><small>COMMERCIAL INTELLIGENCE</small></span>
+          </div>
+          <nav class="side-nav" data-dashboard-nav="admin">
+            <button class="active" type="button" data-dashboard-target="admin-crm" data-no-translate translate="no" data-research-nav>Investigación de mercado</button>
+            <a href="/app/" style="display:block;color:inherit;padding:12px 16px">Administrar subastas →</a>
+            <button type="button" data-dashboard-target="admin-settings">Configuración</button>
+          </nav>
+        </aside>
+        <div class="workspace" data-dashboard="admin">
+          <div class="workspace-head">
+            <div>
+              <p class="eyebrow" data-no-translate translate="no">ROIS TRADE / RESEARCH</p>
+              <h1 data-no-translate translate="no" data-research-title>CRM de investigación</h1>
+            </div>
+          </div>
+          <section class="dash-section active" data-dashboard-panel="admin-crm"></section>
+          <section class="dash-section" data-dashboard-panel="admin-settings"></section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal>&times;</button>
+      <p class="eyebrow">Acceso ROIS</p>
+      <h2>Ingreso privado</h2>
+      <form id="loginForm">
+        <label>Correo
+          <input name="email" type="email" autocomplete="email" placeholder="correo autorizado" required />
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" autocomplete="current-password" placeholder="contraseña" required />
+        </label>
+        <button class="btn primary full" type="submit">Entrar</button>
+      </form>
+      <button class="link-button" type="button" data-open-recovery>Recuperar contraseña</button>
+      <form id="recoveryForm" class="recovery-form" hidden>
+        <label>Correo de recuperación
+          <input name="email" type="email" autocomplete="email" placeholder="correo registrado" required />
+        </label>
+        <button class="btn full" type="submit">Enviar enlace de recuperación</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="passwordModal" aria-hidden="true">
+    <div class="modal-card">
+      <p class="eyebrow">Primer acceso</p>
+      <h2>Cambia tu contraseña</h2>
+      <p class="hint">Por seguridad, el primer acceso requiere definir una contraseña nueva.</p>
+      <form id="passwordForm">
+        <label>Nueva contraseña
+          <input name="password" type="password" minlength="8" autocomplete="new-password" required />
+        </label>
+        <label>Confirmar contraseña
+          <input name="confirm" type="password" minlength="8" autocomplete="new-password" required />
+        </label>
+        <button class="btn primary full" type="submit">Guardar contraseña</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="registrationModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal>&times;</button>
+      <p class="eyebrow" id="registrationKicker">Registro</p>
+      <h2 id="registrationTitle">Nuevo registro</h2>
+      <form id="registrationForm"></form>
+    </div>
+  </div>
+
+  <div class="modal" id="actionModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal>&times;</button>
+      <p class="eyebrow" id="actionKicker">ROIS</p>
+      <h2 id="actionTitle">Acción completada</h2>
+      <p id="actionText" class="hint"></p>
+      <div class="modal-actions" id="actionActions"></div>
+      <button class="btn primary full" type="button" data-close-modal>Continuar</button>
+    </div>
+  </div>
+
+  <div class="modal" id="eventSponsorModal" aria-hidden="true">
+    <div class="modal-card event-sponsor-modal-card">
+      <button class="modal-close" type="button" data-close-modal>&times;</button>
+      <p class="eyebrow">Patrocinio de evento</p>
+      <h2 id="eventSponsorTitle">Solicitar evaluación</h2>
+      <p class="hint">Comparte el objetivo de tu empresa. ROIS revisará la afinidad y coordinará el siguiente paso con el organizador.</p>
+      <form id="eventSponsorForm" class="form-grid">
+        <input name="event_id" type="hidden">
+        <label>Empresa<input name="company" required></label>
+        <label>Responsable<input name="contact_name" required placeholder="Nombre y cargo"></label>
+        <label>Correo corporativo<input name="email" type="email" required></label>
+        <label>Teléfono<input name="phone" type="tel" placeholder="Opcional"></label>
+        <label>Presupuesto estimado<select name="budget" required><option value="">Seleccionar</option><option>Hasta $100,000 MXN</option><option>$100,000 a $500,000 MXN</option><option>$500,000 a $1,000,000 MXN</option><option>Mas de $1,000,000 MXN</option><option>Por definir con ROIS</option></select></label>
+        <label>Objetivo principal<select name="objective" required><option value="">Seleccionar</option><option>Visibilidad de marca</option><option>Generacion de leads</option><option>Hospitalidad y relaciones</option><option>Contenido y medios</option><option>Alianza estrategica</option></select></label>
+        <label style="grid-column:1/-1">Interés y propuesta<textarea name="message" required placeholder="Describe qué busca conseguir la empresa, audiencia de interés y activación deseada."></textarea></label>
+        <button class="btn primary full" type="submit">Enviar solicitud de patrocinio</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app-config.js?v=20260706-success-fee-only-model" charset="UTF-8"></script>
+  <script src="./research-schema.js?v=20260915" charset="UTF-8"></script>
+  <script src="./research.js?v=20260918-research" charset="UTF-8"></script>
+<script src="./app.js?v=20260918-research" charset="UTF-8"></script>
+</body>
+</html>
