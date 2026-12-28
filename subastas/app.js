@@ -72,7 +72,7 @@ async function open(){
  const admin=role==='admin',view=query.get('vista')||'inicio';
  try{
   if(admin){
-   const {manage}=await import('./gestion.js?v=llave1');
+   const {manage}=await import('./gestion.js?v=avisos');
    if(await manage(host,view,auth))return;
    if(view==='contenido'){
     const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=mobile1';document.head.append(css);

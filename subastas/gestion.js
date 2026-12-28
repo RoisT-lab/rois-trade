@@ -1,3 +1,4 @@
+import {activity} from './actividad.js';
 const href=v=>'/administracion/subastas/?vista='+v;
 const groups={inicio:'Inicio',subastas:'Subastas',invitaciones:'Invitaciones',inmuebles:'Inmuebles',panel:'Socios',gestion:'Gestión'};
 const internal={usuarios:'Usuarios',membresias:'Membresías',finanzas:'Finanzas',contenido:'Contenido',resumen:'Resumen interno'};
@@ -64,5 +65,5 @@ export async function manage(host,view,auth){
   }catch{counts.textContent='No se pudo consultar la actividad. Pulsa Actualizar para volver a intentar.'}
   finally{btn.disabled=false}
  }
- btn.onclick=refresh;await refresh();return true;
+ btn.onclick=refresh;activity(desk,auth,refresh);await refresh();return true;
 }
