@@ -1,7 +1,7 @@
 import {activity} from './actividad.js';
 const href=v=>'/app/?vista='+v;
 const groups={inicio:'Inicio',subastas:'Subastas',invitaciones:'Invitaciones',inmuebles:'Activos estratégicos',panel:'Socios',gestion:'Gestión'};
-const internal={usuarios:'Usuarios',membresias:'Membresías',finanzas:'Finanzas',contenido:'Contenido',resumen:'Resumen interno'};
+const internal={usuarios:'Usuarios',finanzas:'Finanzas',contenido:'Contenido',resumen:'Resumen interno'};
 const link=(v,title,detail)=>`<a class="route" href="${href(v)}"><strong>${title}</strong><span>${detail}</span></a>`;
 const title=(tag,name)=>`<p class="tag">${tag}</p><h1>${name}</h1>`;
 const realEstate=[['compra','Compradores','Criterios de búsqueda y atributos singulares.'],['venta','Propietarios','Características que distinguen al activo.'],['proyecto','Desarrolladores','Descripción del proyecto y su singularidad.']];
@@ -28,7 +28,7 @@ export async function manage(host,view,auth){
  host.innerHTML='<main class="desk"></main>';
  const desk=host.firstChild;
  if(view==='gestion'){
-  desk.innerHTML=title('ADMINISTRACIÓN','Gestión interna')+'<div class="routes">'+link('contenido','Contenido','Planificar y revisar publicaciones.')+link('usuarios','Usuarios','Registrar usuarios y gestionar su estado.')+link('membresias','Membresías','Asignar planes y revisar vencimientos.')+link('finanzas','Finanzas','Registrar ingresos, egresos y pagos pendientes.')+link('resumen','Resumen interno','Consultar indicadores del entorno de prueba.')+'</div><p>Usuarios, membresías y finanzas operan con datos de prueba. Las invitaciones de subasta se administran en Invitaciones.</p>';
+  desk.innerHTML=title('ADMINISTRACIÓN','Gestión interna')+'<div class="routes">'+link('contenido','Contenido','Planificar y revisar publicaciones.')+link('usuarios','Usuarios','Registrar usuarios y gestionar su estado.')+link('finanzas','Finanzas','Registrar ingresos, egresos y pagos pendientes.')+link('resumen','Resumen interno','Consultar indicadores del entorno de prueba.')+'</div><p>Usuarios y finanzas operan con datos de prueba. Las invitaciones de subasta se administran en Invitaciones.</p>';
   return true;
  }
  if(view==='inmuebles'){
