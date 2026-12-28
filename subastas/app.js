@@ -11,7 +11,7 @@ let token=sessionStorage.getItem(key);
 const host=$('#workspace'),gate=$('#gate');
 document.title=labels[role]+' · ROIS TRADE';
 $('#title').textContent=labels[role];
-$('#hint').textContent={admin:'Acceso restringido al equipo de ROIS TRADE.',guest:'Elige la llave correspondiente a tu invitación.',partner:'Consulta y gestiona tu colección privada.',practice:'Simula una subasta durante 15 minutos, sin cobros ni compromiso de compra.'}[role];
+$('#hint').textContent={admin:'Acceso restringido al equipo de ROIS TRADE.',guest:'Elige la llave correspondiente a tu invitación.',partner:'Vista previa de la colección privada.',practice:'Simula una subasta durante 15 minutos, sin cobros ni compromiso de compra.'}[role];
 const auth=async(path,data={})=>{
  const res=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json','x-rois':token||''},body:JSON.stringify(data),cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});
  const value=await res.json();
@@ -25,27 +25,6 @@ async function exit(){
 }
 $('#logout').onclick=exit;
 const go=(view,id)=>{const q=new URLSearchParams({vista:view});if(id)q.set('lote',id);location.href='/app/?'+q};
-async function panel(){
- const reg=await navigator.serviceWorker.register('/triumph/bridge.js',{scope:'/triumph/'});
- const sw=reg.installing||reg.waiting||reg.active;
- if(sw.state!=='activated')await new Promise((resolve,reject)=>{
-  sw.addEventListener('statechange',()=>{if(sw.state==='activated')resolve();if(sw.state==='redundant')reject(Error('Recarga para abrir el panel.'))});
- });
- const frame=document.createElement('iframe');
- frame.title='Panel de socios';
- frame.src='/triumph/sala.html';
- window.addEventListener('message',e=>{
-  if(e.origin!==location.origin||e.source!==frame.contentWindow||e.data!=='rois:ready')return;
-  frame.contentWindow.postMessage({token},location.origin);
- });
- frame.addEventListener('load',()=>{
-  const doc=frame.contentDocument;if(!doc?.body)return;
-  const mobile=matchMedia('(max-width:760px)');
-  const fit=()=>{frame.style.height=mobile.matches?Math.ceil(doc.body.getBoundingClientRect().height+2)+'px':''};
-  new ResizeObserver(fit).observe(doc.body);mobile.addEventListener('change',fit);fit();
- });
- host.replaceChildren(frame)
-}
 async function ops(tab,form,revision){
  const result=await auth('operations',{tab,form,revision});
  const frame=document.createElement('iframe');frame.title='Administración ROIS';
@@ -64,7 +43,7 @@ async function ops(tab,form,revision){
    try{await ops(tab,Array.from(new FormData(e.target)),result.revision)}catch(err){alert(err.message)}
   };
  };
- frame.srcdoc=result.html.replace('</head>', '<link rel="stylesheet" href="/subastas/operacion.css?v=salon2"></head>');
+ frame.srcdoc=result.html.replace('</head>', '<link rel="stylesheet" href="/subastas/operacion.css?v=priv4"></head>');
  host.replaceChildren(frame);
 }
 async function open(){
@@ -72,7 +51,7 @@ async function open(){
  const admin=role==='admin',view=query.get('vista')||'inicio';
  try{
   if(admin){
-   const {manage}=await import('./gestion.js?v=salon2');
+   const {manage}=await import('./gestion.js?v=priv4');
    if(await manage(host,view,auth))return;
    if(view==='contenido'){
     const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=mobile1';document.head.append(css);
@@ -82,9 +61,12 @@ async function open(){
    }
    if(['resumen','usuarios','membresias','finanzas'].includes(view))return await ops(view);
   }
-  if(role==='partner'||(admin&&view==='demostracion'))return await panel();
-  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=salon2':'./coleccion.js?v=salon2');
-  await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>{const q=new URLSearchParams(location.search);q.set('vista','panel');location.search=q},id=>go('invitaciones',id),query.get('lote'));
+  if(role==='partner'){
+   await auth('panel',{});
+   host.innerHTML='<main class="desk"><p class="tag">PROPIETARIO</p><h1>Colección privada</h1><section><h2>Atelier 01 · Edición única</h2><p>Estudio conceptual · Demostración sin valor comercial</p><img style="max-width:100%;width:720px" src="/subastas/atelier.webp" alt="Motocicleta conceptual"></section></main>';return
+  }
+  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=priv4':'./coleccion.js?v=priv4');
+  await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>{const q=new URLSearchParams(location.search);q.set('vista','inmuebles');location.search=q},id=>go('invitaciones',id),query.get('lote'));
  }catch(err){host.textContent='No se pudo cargar el panel. '+err.message}
 }
 async function gateAccess(){

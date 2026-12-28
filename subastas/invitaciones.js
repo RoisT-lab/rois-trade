@@ -9,68 +9,77 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
  .row{border-top:1px solid var(--line);padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
  .row strong{overflow-wrap:anywhere;font-size:16px}.row div{min-width:0}h2{margin:20px 0}
  .pin{font-size:clamp(22px,4vw,34px);letter-spacing:.12em;font-variant-numeric:tabular-nums}
- #output:not(:empty){background:#172c4b;padding:20px;border-radius:10px;margin-top:12px}#output textarea{font-size:16px}
+ #output:not(:empty){background:#101b29;padding:20px;border-radius:3px;margin-top:12px}#output textarea{font-size:16px}
  </style><main><header><div><small>ACCESO PRIVADO</small><h1>Invitaciones</h1></div></header>
- <p>Genera un enlace personal por coleccionista. En las pruebas, las pujas son simuladas. En las ventas, la llave permite pujar a nombre del correo indicado. Compártelo solo con su destinatario.</p>
- <form><label>Subasta<select name="lot" required></select></label>
- <label>Correo del coleccionista<input name="contact" type="email" placeholder="nombre@ejemplo.com" required maxlength="254"></label>
- <div class="actions"><button class="gold" disabled>Crear invitación privada</button></div></form>
- <p id="status" role="status">Cargando…</p><div id="output" aria-live="polite"></div>
+ <p>El lote permanece oculto para quienes no tengan una invitación. Comparte cada enlace únicamente con su destinatario.</p>
+ <label>Subasta privada<select id="lot"></select></label><p id="info"></p>
+ <form id="add"><label>Nuevo coleccionista<input name="contact" required type="email" maxlength="254" placeholder="nombre@ejemplo.com"></label><button>Guardar en directorio</button></form>
+ <form id="assign" hidden><h2>Seleccionar coleccionistas</h2><div id="people"></div>
+ <button class="gold">Crear invitaciones</button></form>
+ <p id="status" role="status"></p><div id="output"></div>
  <h2>Historial de acceso</h2><div id="list"></div></main>`;
- const el=s=>root.querySelector(s),form=el('form'),status=el('#status'),output=el('#output');
- let busy=false,shown='';
- async function api(op,p={}){
-  return token.auth('sales',{...p,op});
+ const el=s=>root.querySelector(s),select=el('#lot'),status=el('#status'),output=el('#output');
+ const api=(op,data={})=>token.auth('sales',{op,...data});
+ let busy=false,data;
+ const mode=b=>b?'Ver y pujar':'Solo ver';
+ function render(){
+  const {contacts,items,lots,now}=data,id=select.value;
+  const list=items.filter(i=>!id||i.lot===id);
+  const available=contacts.filter(c=>!list.some(i=>!i.revoked&&i.contact===c));
+  el('#assign').hidden=!id||!available.length;
+  el('#info').textContent=!id?'Publica un lote privado o inicia una prueba para invitar.':!contacts.length?'Añade un correo al directorio. Guardarlo no concede acceso.':!available.length?'Todos los contactos tienen acceso. Para cambiar un permiso, revoca la invitación y crea otra.':'Marca los destinatarios y asigna un permiso a cada uno.';
+  el('#people').innerHTML=available.map(c=>`<div class="row"><label style="overflow-wrap:anywhere"><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label><select style="max-width:180px" aria-label="Permiso de ${esc(c)}"><option value="view">Solo ver</option><option value="bid">Ver y pujar</option></select></div>`).join('');
+  el('#list').innerHTML=list.map(i=>{
+   const state=i.revoked?'Revocada':i.phase==='cancelled'?'Cancelada':i.ends<=now?'Vencida':i.last_used?'Activada':'Vigente';
+   return `<div class="row"><div><small>${state} · ${mode(i.can_bid)}</small><strong style="display:block">${esc(i.contact)}</strong><p>${esc(i.title)} · Cierre ${date(i.ends)}</p></div>
+    ${!i.revoked&&i.phase!=='cancelled'&&i.ends>now?'<button data-id="'+esc(i.id)+'">Revocar</button>':''}</div>`;
+  }).join('')||'<p>Sin invitaciones.</p>';
+  el('#list').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+   if(!b.dataset.confirm){b.dataset.confirm='yes';b.textContent='Confirmar revocación';return}
+   run(async()=>{await api('revoke',{id:b.dataset.id});output.querySelectorAll('section').forEach(s=>{if(s.dataset.id===b.dataset.id)s.remove()});status.textContent='Acceso revocado. Se conservan las pujas anteriores.';await load()})
+  })
  }
  async function load(){
-  const {lots,items,now}=await api('invitations'),old=el('select').value||selectedLot;
-  if(selectedLot&&!lots.some(l=>l.id===selectedLot)){
-   form.hidden=true;status.textContent='El lote ya no está disponible. Vuelve a Subastas para consultar el estado.';
-  }
-  if(selectedLot)lots.splice(0,lots.length,...lots.filter(l=>l.id===selectedLot));
-  el('select').innerHTML=lots.map(l=>`<option data-mode="${l.phase}" value="${esc(l.id)}">${l.phase==="practice"?"PRUEBA":"VENTA"} · ${esc(l.title)} · ${esc(l.unit)} · Cierre ${date(l.ends)}</option>`).join('');
-  if(lots.some(l=>l.id===old))el('select').value=old;
-  form.hidden=!lots.length;el('form button').disabled=!lots.length;
-  if(!lots.length&&!selectedLot)status.textContent='En Subastas, inicia una prueba o publica una venta para crear invitaciones.';
-  el('#list').innerHTML=items.map(i=>{
-   const state=i.revoked?'Revocada':i.phase==='cancelled'?'Cancelada':i.ends<=now?'Vencida':i.last_used?'Usada · vigente':'Vigente';
-   return `<div class="row"><div><small>${i.phase==="practice"?"PRUEBA":"VENTA"} · ${state}</small><strong>${esc(i.contact)}</strong><p>${esc(i.title)} · Emitida ${date(i.issued)} · Cierre ${date(i.ends)}</p>${i.last_used?'<p>Último acceso '+date(i.last_used)+'</p>':''}</div>
-    ${!i.revoked&&i.phase!=='cancelled'&&i.ends>now?'<button data-id="'+esc(i.id)+'">Revocar</button>':''}</div>`;
-  }).join('')||'<p>Aquí aparecerán las invitaciones generadas.</p>';
-  el('#list').querySelectorAll('button').forEach(b=>b.onclick=async()=>{
-   if(busy)return;
-   if(!b.dataset.confirm){b.dataset.confirm='yes';b.textContent='Confirmar revocación';return}
-   busy=true;b.disabled=true;
-   try{
-    await api('revoke',{id:b.dataset.id});
-    if(shown===b.dataset.id)output.replaceChildren();
-    status.textContent='Acceso revocado. Las pujas anteriores se conservan.';await load();
-   }catch(e){status.textContent=e.message;b.disabled=false}finally{busy=false}
-  });
+  const old=select.value||selectedLot;
+  data=await api('invitations');
+  if(selectedLot)data.lots=data.lots.filter(l=>l.id===selectedLot);
+  select.innerHTML=data.lots.map(l=>`<option value="${esc(l.id)}">${l.phase==='practice'?'Prueba':'Venta'} · ${esc(l.title)} · ${esc(l.unit)} · ${date(l.ends)}</option>`).join('');
+  if(data.lots.some(l=>l.id===old))select.value=old;
+  render()
  }
- form.onsubmit=async e=>{
-  e.preventDefault();if(busy)return;
-  const contact=form.elements.contact.value.trim(),id=el('select').value;
-  busy=true;el('form button').disabled=true;
-  try{
-   const practice=el('select').selectedOptions[0].dataset.mode==='practice';
-   const result=await api('invite',{id,contact,practice});shown=result.id;
-   output.innerHTML=`<small>${practice?"Prueba":"Venta"} · Invitación para ${esc(contact)}</small>
-    <p>Este enlace solo se muestra ahora. Permite activar una llave personal para este lote.</p>
-    <textarea readonly aria-label="Invitación para copiar"></textarea>
-    <div class="actions"><button class="gold" id="copy">Copiar invitación</button><button id="hide">Ocultar enlace</button></div>`;
-   const note=el('textarea');
-   note.value='ROIS TRADE · '+(practice?'Simulación sin cobros.':'Subasta privada.')+' Activa tu llave personal. No reenvíes el enlace.\n'+location.origin+'/coleccionistas/#activar='+result.activation;
-   if(navigator.share){
-    const share=document.createElement('button');share.className='gold';share.textContent='Compartir invitación';
-    share.onclick=async()=>{try{await navigator.share({title:'Invitación privada · ROIS TRADE',text:note.value})}catch(e){if(e.name!=='AbortError')status.textContent='Usa Copiar invitación para compartirla.'}};
-    el('#copy').before(share);
-   }
-   el('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(note.value);el('#copy').textContent='Invitación copiada'}catch{note.focus();note.select();status.textContent='Texto seleccionado. Usa Copiar en tu dispositivo.'}};
-   el('#hide').onclick=()=>output.replaceChildren();
-   status.textContent='Enlace generado. No se envió ningún correo.';form.elements.contact.value='';
-   await load();
-  }catch(e){status.textContent=e.message}finally{busy=false;el('form button').disabled=false}
+ async function run(fn){
+  if(busy)return;busy=true;select.disabled=true;status.textContent='Procesando…';
+  try{await fn()}catch(e){status.textContent=e.message}finally{busy=false;select.disabled=false}
+ }
+ select.onchange=()=>{output.replaceChildren();status.textContent='';render()};
+ el('#add').onsubmit=e=>{
+  e.preventDefault();run(async()=>{
+   await api('collectorAdd',{contact:el('[name=contact]').value.trim()});el('#add').reset();await load();status.textContent='Guardado en el directorio. Sin cambios de acceso.'
+  })
  };
- try{status.textContent='';await load()}catch(e){status.textContent=e.message}
+ function show(result,contact,canBid,practice){
+  const box=document.createElement('section');box.dataset.id=result.id;
+  box.innerHTML=`<strong style="overflow-wrap:anywhere">${esc(contact)} · ${mode(canBid)}</strong><textarea readonly aria-label="Invitación"></textarea><div class="actions"><button>Copiar invitación</button><button>Ocultar</button></div>`;
+  const note=box.querySelector('textarea'),[copy,hide]=box.querySelectorAll('button');
+  note.value='ROIS TRADE · '+(practice?'Simulación sin cobros':'Subasta privada')+' · '+mode(canBid)+'. Activa tu llave personal. No reenvíes el enlace.\n'+location.origin+'/coleccionistas/#activar='+result.activation;
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(note.value);copy.textContent='Copiada'}catch{note.select();status.textContent='Copia el texto seleccionado.'}};
+  hide.onclick=()=>box.remove();
+  if(navigator.share){const share=document.createElement('button');share.textContent='Compartir';share.onclick=()=>navigator.share({text:note.value}).catch(()=>{});copy.before(share)}
+  output.append(box)
+ }
+ el('#assign').onsubmit=e=>{
+  e.preventDefault();
+  const id=select.value,practice=data.lots.find(l=>l.id===id)?.phase==='practice';
+  const chosen=Array.from(root.querySelectorAll('#people input:checked'),n=>({contact:n.value,canBid:n.closest('.row').querySelector('select').value==='bid'}));
+  if(!chosen.length){status.textContent='Selecciona al menos un coleccionista.';return}
+  run(async()=>{
+   const errors=[];
+   for(const {contact,canBid} of chosen){
+    try{show(await api('invite',{id,contact,canBid,practice}),contact,canBid,practice)}catch(e){errors.push(contact+' · '+e.message)}
+   }
+   status.textContent='Invitaciones creadas · '+(chosen.length-errors.length)+'. No se enviaron correos. Guarda los enlaces antes de salir. '+errors.join(' ');
+   await load()
+  })
+ };
+ try{await load()}catch(e){status.textContent=e.message}
 }

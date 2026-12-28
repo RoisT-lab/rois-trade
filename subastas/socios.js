@@ -15,7 +15,7 @@ async function image(file){
   throw Error('Selecciona una foto más pequeña.');
  }finally{bitmap.close()}
 }
-export async function directory(desk,auth){
+export async function directory(desk,auth,assets=false){
  const api=(op,data={})=>auth('sales',{...data,op});
  const url=new URL(location.href);
  let pid=url.searchParams.get('socio'),cid=url.searchParams.get('coleccion');
@@ -29,22 +29,23 @@ export async function directory(desk,auth){
   history.replaceState(null,'',url);
   const pieces=catalog.filter(b=>b.collection===cid),count=lots.filter(l=>(l.detail.collection||'original')===cid&&l.phase==='draft').length;
   const options=(all,id)=>all.map(o=>`<option value="${esc(o.id)}" ${o.id===id?'selected':''}>${esc(o.name||o.title)}</option>`).join('');
-  desk.innerHTML=`<div class="registry"><p class="tag">DIRECTORIO PRIVADO</p><h1>Socios comerciales</h1>
+  desk.innerHTML=`<div class="registry"><p class="tag">DIRECTORIO PRIVADO</p><h1>${assets?'Activos estratégicos':'Socios comerciales'}</h1><p>Solo quienes reciban una invitación al lote podrán consultarlo. El permiso para pujar se asigna por separado.</p>
   <p role="status">${esc(note)}</p>
-  <section><h2>1. Socio comercial</h2>
-  <label>Socio seleccionado<select id="partner">${options(partners,pid)}</select></label>
+  <section><h2>1. Propietario o socio</h2>
+  <label>Titular seleccionado<select id="partner">${options(partners,pid)}</select></label>
   <p>${esc([partner.contact,partner.email].filter(Boolean).join(' · '))}</p>
-  ${form('partnerAdd','+ Nuevo socio',field('name','Nombre comercial',100)+field('contact','Persona de contacto',100)+field('email','Correo de contacto',254,'type="email" required')+'<p>El registro no crea una cuenta ni envía correos.</p>','Registrar socio')}
-  ${pid==='triumph'?'<a href="?vista=demostracion">Vista previa del socio original →</a>':''}</section>
+  ${form('partnerAdd','+ Nuevo socio',field('name','Nombre o alias privado',100)+field('contact','Persona de contacto',100)+field('email','Correo de contacto',254,'type="email" required')+'<p>El registro no crea una cuenta ni envía correos.</p>','Registrar socio')}
+</section>
   <section><h2>2. Colecciones de ${esc(partner.name)}</h2>
   ${cid?`<label>Colección seleccionada<select id="collection">${options(list,cid)}</select></label>`:'<p>Crea la primera colección para cargar piezas.</p>'}
   ${form('collectionAdd','+ Nueva colección',field('name','Nombre de la colección',100),'Crear colección')}</section>
   ${cid?`<section><h2>3. ${esc(collection.title)}</h2><p>${pieces.length} piezas · ${count} lotes en borrador</p>
-  ${form('pieceAdd','+ Añadir pieza',field('name','Nombre de la pieza',100)+field('reference','Referencia única en la colección',60)+field('year','Año (opcional)',4,'inputmode="numeric" pattern="[0-9]{4}"')+field('location','Ubicación',90)+'<label>Descripción y estado<textarea name="story" required maxlength="1500"></textarea></label><label>Fotografía · JPG, PNG o WebP, hasta 20 MB<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>','Guardar pieza')}
-  ${pieces.length?`<a class="primary" href="${link(pid,cid)}">Organizar subastas privadas →</a><p>Prepara cada lote, define los importes y horarios, publica e invita a los coleccionistas.</p><ul>${pieces.map(b=>'<li>'+esc(b.name)+' · '+esc(b.reference||b.year)+'</li>').join('')}</ul>`:''}</section>`:''}</div>`;
+  ${form('pieceAdd','+ Dar de alta activo',field('name','Nombre del activo',100)+field('reference','Referencia única en la colección',60)+field('year','Año (opcional)',4,'inputmode="numeric" pattern="[0-9]{4}"')+field('location','Ubicación general · sin dirección exacta',90)+'<label>Descripción y estado<textarea name="story" required maxlength="1500"></textarea></label><label>Fotografía · JPG, PNG o WebP, hasta 20 MB<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>','Guardar activo')}
+  ${pieces.length?`<a class="primary" href="${link(pid,cid)}">Organizar subastas privadas →</a><p>Prepara cada lote, define los importes y horarios, publica y selecciona los coleccionistas autorizados.</p><ul>${pieces.map(b=>'<li>'+esc(b.name)+' · '+esc(b.reference||b.year)+'</li>').join('')}</ul>`:''}</section>`:''}</div>`;
   const pick=desk.querySelector('#partner'),group=desk.querySelector('#collection');
-  const change=()=>{const q=new URLSearchParams({vista:'panel',socio:pick.value});if(group&&pick.value===pid)q.set('coleccion',group.value);location.search=q};
+  const change=()=>{const q=new URLSearchParams({vista:assets?'inmuebles':'panel',socio:pick.value});if(group&&pick.value===pid)q.set('coleccion',group.value);location.search=q};
   pick.onchange=change;if(group)group.onchange=change;
+  if(assets&&cid&&!note)desk.querySelectorAll('details')[2].open=true;
   if(!cid)desk.querySelectorAll('details')[1].open=true;
   else if(!pieces.length)desk.querySelectorAll('details')[2].open=true;
   const photo=desk.querySelector('input[type=file]');

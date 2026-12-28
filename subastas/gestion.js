@@ -32,20 +32,20 @@ export async function manage(host,view,auth){
   return true;
  }
  if(view==='inmuebles'){
-  desk.innerHTML=title('ACTIVOS ESTRATÉGICOS','Solicitudes privadas')+'<p>Comparte el formulario adecuado. El interesado debe enviar la solicitud por correo a contacto@roistrade.com para que el equipo la reciba.</p><div class="routes">'+realEstate.map(([type,name,desc])=>`<section><h2>${name}</h2><p>${desc}</p><div><a href="/contacto.html?tipo=${type}" target="_blank" rel="noopener">Abrir formulario →</a><button type="button">Copiar enlace</button></div></section>`).join('')+'</div><p id="notice" role="status"></p>';
-  desk.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+  const requests=document.createElement('details');requests.className='registry';requests.style.maxWidth='850px';requests.style.margin='16px auto';requests.innerHTML='<summary>Formularios de consulta</summary><p>Comparte el formulario adecuado. El interesado debe enviar la solicitud por correo a contacto@roistrade.com para que el equipo la reciba.</p><div class="routes">'+realEstate.map(([type,name,desc])=>`<section><h2>${name}</h2><p>${desc}</p><div><a href="/contacto.html?tipo=${type}" target="_blank" rel="noopener">Abrir formulario →</a><button type="button">Copiar enlace</button></div></section>`).join('')+'</div><p id="notice" role="status"></p>';
+  requests.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
    const url=b.previousElementSibling.href;
-   try{await navigator.clipboard.writeText(url);desk.querySelector('#notice').textContent='Enlace copiado · '+b.closest('section').querySelector('h2').textContent}
-   catch{desk.querySelector('#notice').textContent=url}
+   try{await navigator.clipboard.writeText(url);requests.querySelector('#notice').textContent='Enlace copiado · '+b.closest('section').querySelector('h2').textContent}
+   catch{requests.querySelector('#notice').textContent=url}
   });
-  return true;
+  const {directory}=await import('./socios.js?v=priv4');await directory(desk,auth,true);desk.after(requests);return true;
  }
- if(view==='panel'){const {directory}=await import('./socios.js?v=mobile1');await directory(desk,auth);return true}
+ if(view==='panel'){const {directory}=await import('./socios.js?v=priv4');await directory(desk,auth);return true}
  desk.innerHTML=title('ROIS TRADE · ADMINISTRACIÓN','Resumen operativo')+
  `<section class="activity"><div class="bar"><h2>Subastas privadas</h2><button id="reload">Actualizar</button></div><div id="counts" role="status"></div><div id="closing"></div></section><div class="routes">`+
  link('subastas','Lotes y pujas','Preparar lotes, publicar ventas o iniciar una prueba.')+
- link('invitaciones','Invitaciones','Crear enlaces personales y revisar accesos.')+
- link('panel','Socios comerciales','Registrar socios, crear colecciones y añadir piezas.')+link('inmuebles','Activos estratégicos','Compartir formularios de compra, venta y proyectos.')+'</div>';
+ link('invitaciones','Invitaciones','Seleccionar coleccionistas y permisos por lote.')+
+ link('panel','Socios comerciales','Registrar socios, crear colecciones y añadir piezas.')+link('inmuebles','Activos estratégicos','Dar de alta un activo y preparar su subasta privada.')+'</div>';
  const btn=desk.querySelector('button'),counts=desk.querySelector('#counts'),closing=desk.querySelector('#closing');
  async function refresh(){
   btn.disabled=true;counts.textContent='Consultando actividad…';closing.replaceChildren();
