@@ -2,35 +2,68 @@ import {image} from './socios.js?v=sala1';
 const $=s=>document.querySelector(s),key='rois.owner.session',endpoint='https://ljcfedyosstsnodrzcuy.supabase.co/functions/v1/rois-sales/owner';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const money=n=>'$'+Number(n).toLocaleString('es-MX')+' MXN';
-let invite=new URLSearchParams(location.hash.slice(1)).get('invitacion'),session=localStorage.getItem(key)||'',timer,version=0;
+localStorage.removeItem(key);
+let invite=new URLSearchParams(location.hash.slice(1)).get('invitacion'),session=sessionStorage.getItem(key)||'',timer,version=0;
 if(invite)history.replaceState(null,'',location.pathname+location.search);
 async function api(op,fields={}){
  const res=await fetch(endpoint,{method:'POST',cache:'no-store',credentials:'omit',headers:{'Content-Type':'application/json','x-rois':session},body:JSON.stringify({...fields,op}),signal:AbortSignal.timeout(25000)});
  const data=await res.json();
  if(!res.ok){
-  if(res.status===401&&op!=='activate'){localStorage.removeItem(key);location.reload()}
+  if(res.status===401&&['read','pieceAdd','collectionAdd'].includes(op)){localStorage.removeItem(key);location.reload()}
   throw Error(data.error||'No se pudo completar la operación.');
  }
  return data;
 }
-function login(note=''){
- const form=$('#form');
- $('#hint').textContent=invite?'Activa tu acceso personal para gestionar colecciones y consultar cada subasta.':'Recibe un enlace privado en el correo registrado por ROIS TRADE.';
- form.innerHTML=(invite?'':'<label>Correo del socio<input name="email" type="email" autocomplete="email" required maxlength="254"></label>')+
- '<button class="main-key">'+(invite?'Acceder a mi panel':'Solicitar enlace')+'</button><p role="status"></p>';
- const msg=form.querySelector('p'),button=form.querySelector('button');msg.textContent=note;
+const form=$('#form');
+const email='<label>Correo del socio<input name="email" type="email" autocomplete="username" required maxlength="254"></label>';
+const pass=setup=>'<label>'+(setup?'Crea tu contraseña (mínimo 12 caracteres)':'Contraseña')+'<input name="password" type="password" minlength="12" maxlength="128" autocomplete="'+(setup?'new':'current')+'-password" required></label>';
+const otp='<label>Código de la aplicación<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>';
+function screen(hint,fields,action,submit,other,change,note=''){
+ $('#hint').textContent=hint;
+ form.innerHTML=fields+'<button class="main-key" type="submit">'+action+'</button><p role="status"></p><button type="button" id="other"></button>';
+ const msg=form.querySelector('[role=status]'),button=form.querySelector('[type=submit]'),alt=$('#other');
+ msg.textContent=note;alt.textContent=other;alt.onclick=change;
  form.onsubmit=async e=>{
-  e.preventDefault();if(button.disabled)return;button.disabled=true;
-  try{
-   if(invite){
-    const result=await api('activate',{code:invite});invite=null;session=result.session;localStorage.setItem(key,session);await dashboard();
-   }else{
-    await api('request',{email:form.elements.email.value});
-    msg.textContent='Si tu correo tiene acceso, revisa tu bandeja y la carpeta de spam. Espera 10 minutos antes de solicitar otro enlace.';
-   }
-  }catch(err){if(invite&&err.message.includes('venció')){invite=null;login(err.message)}else msg.textContent=err.message}
-  finally{button.disabled=false}
+  e.preventDefault();if(button.disabled)return;
+  button.disabled=alt.disabled=true;
+  try{await submit(Object.fromEntries(new FormData(form)),msg)}
+  catch(err){msg.textContent=err.message}
+  finally{button.disabled=alt.disabled=false}
  };
+}
+async function enter(fields){
+ const result=await api(fields.ticket?'confirm':'login',{...fields,link:invite});
+ invite=null;session=result.session;sessionStorage.setItem(key,session);
+ form.replaceChildren();form.onsubmit=null;
+ try{await dashboard()}catch{login('No se pudo cargar el panel. Recarga para volver a intentar.')}
+}
+function request(note=''){
+ invite=null;
+ screen('Solicita una invitación con el correo registrado por ROIS TRADE.',email,'Solicitar enlace',async ({email},msg)=>{
+  await api('request',{email});msg.textContent='Si tu correo está registrado, revisa tu bandeja y spam. Espera 10 minutos antes de volver a solicitarlo.';
+ },'Ya tengo contraseña',()=>login(),note);
+}
+function login(note=''){
+ screen('Ingresa tu contraseña y el código de seis dígitos de tu aplicación de autenticación.',(invite?'':email)+pass(false)+otp,'Iniciar sesión',enter,'Primera vez · Solicitar enlace',()=>request(),note);
+}
+function setup(){
+ screen('Paso 1 de 2 · Crea una contraseña para tu cuenta de socio.',pass(true)+'<label>Confirma tu contraseña<input name="repeat" type="password" autocomplete="new-password" required></label>','Vincular aplicación',async ({password,repeat})=>{
+  if(password!==repeat)throw Error('Las contraseñas no coinciden.');
+  const {toCanvas}=await import('./qr.js');
+  const data=await api('begin',{link:invite,password});
+  screen('Paso 2 de 2 · Añade ROIS TRADE en tu aplicación de autenticación. Escanea el QR o introduce la clave manual con la opción basada en tiempo.',
+   '<canvas aria-label="QR de configuración"></canvas><label>Clave privada<input readonly id="secret" autocomplete="off"></label><button type="button" id="copy">Copiar clave</button><p>No compartas esta clave. Confirma en menos de 10 minutos.</p>'+otp,
+   'Confirmar y entrar',({code})=>enter({ticket:data.ticket,password,code}),'Volver',setup);
+  const input=$('#secret');input.value=data.secret;
+  $('#copy').onclick=async e=>{const btn=e.currentTarget;try{await navigator.clipboard.writeText(input.value);btn.textContent='Clave copiada'}catch{input.select();btn.textContent='Selecciona Copiar'}};
+  await toCanvas(form.querySelector('canvas'),data.uri,{width:208,margin:4});
+  window.scrollTo(0,0);
+ },'Solicitar otro enlace',()=>request());
+}
+async function activate(){
+ session='';sessionStorage.removeItem(key);
+ try{const result=await api('inspect',{link:invite});if(result.setup)setup();else login()}
+ catch(err){request(err.message)}
 }
 function auctionList({lots,now}){
  $('#lots').innerHTML=lots.length?lots.map(l=>{
@@ -93,5 +126,6 @@ async function dashboard(selected='',message=''){
  }
  $('#refresh').onclick=refresh;timer=setInterval(refresh,20000);
 }
-$('#logout').onclick=async()=>{clearInterval(timer);localStorage.removeItem(key);try{await api('logout')}finally{location.replace('/subastas/?acceso=socios')}};
-if(invite||!session)login();else dashboard().catch(()=>login('No se pudo cargar el panel. Recarga o solicita otro enlace.'));
+$('#logout').onclick=async()=>{clearInterval(timer);sessionStorage.removeItem(key);try{await api('logout')}finally{location.replace('/subastas/?acceso=socios')}};
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+if(invite)activate();else if(!session)login();else dashboard().catch(()=>login('No se pudo cargar el panel. Recarga o solicita otro enlace.'));
