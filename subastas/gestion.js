@@ -8,7 +8,7 @@ const realEstate=[['compra','Compradores','Criterios de búsqueda y atributos si
 export async function manage(host,view,auth){
  const nav=document.querySelector('#menu');
  const current=Object.hasOwn(internal,view)?'gestion':view==='demostracion'?'panel':view;
- nav.innerHTML=Object.entries(groups).map(([v,name])=>`<a data-tab="${v}" href="${href(v)}" ${v===(current==='inmuebles'?'panel':current==='gestion'?'inicio':current)?'aria-current="page"':''}>${name}</a>`).join('');
+ nav.innerHTML=Object.entries(groups).map(([v,name])=>`<a data-tab="${v}" href="${href(v)}" ${v===(current==='inmuebles'?'panel':['gestion','pagos'].includes(current)?'inicio':current)?'aria-current="page"':''}>${name}</a>`).join('');
  const paths={inicio:'M3 10L12 3 21 10V21H15V14H9V21H3Z',subastas:'M3 21L13 11 M8 6L13 1 22 10 17 15Z M14 21H22',invitaciones:'M2 5H22V19H2Z M2 6L12 13 22 6',inmuebles:'M3 21H21 M5 21V3H15V21 M15 9H20V21 M9 7H11 M9 11H11 M9 15H11',panel:'M3 21V18Q3 14 9 14T15 18V21 M9 3A4 4 0 1 0 9 11A4 4 0 1 0 9 3 M16 4Q22 7 16 11 M18 14Q22 15 21 21',gestion:'M3 5H21 M3 12H21 M3 19H21 M7 3V7 M16 10V14 M9 17V21',more:'M4 12H5 M11 12H12 M18 12H19'};
  const icon=v=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${v==='more'?3:1.7}" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[v]}"/></svg>`;
  nav.querySelectorAll('a').forEach(a=>a.insertAdjacentHTML('afterbegin',icon(a.dataset.tab)));
@@ -41,6 +41,7 @@ export async function manage(host,view,auth){
  <a href="?vista=panel&nuevo=socio"><span>01</span><div>Registrar socio<small>Enviar acceso por correo</small></div></a>
  <a href="?vista=inmuebles"><span>02</span><div>Cargar activo<small>Elegir socio y colección</small></div></a>
  <a href="?vista=subastas"><span>03</span><div>Preparar subasta<small>Definir precio, fechas e invitados</small></div></a></nav>
+ <a class="payments" href="?vista=pagos" style="display:block;padding:18px 0;color:#c7e6fa;border-top:1px solid var(--rule)">Pagos, garantías y actividad →</a>
  <details id="alerts"><summary>Pujas y notificaciones</summary></details>
  <details><summary>Más herramientas</summary><div class="routes">`+
  link('inmuebles','Activos estratégicos','Catálogo y formularios de consulta')+link('gestion','Gestión interna','Contenido y herramientas de prueba')+'</div></details>';

@@ -51,7 +51,7 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
    const tools=el('#practice-tools');
    tools.innerHTML=`<details ${shared||tools.querySelector('details')?.open?'open':''}><summary>Subasta de prueba</summary>
      <small>SIMULACIÓN · MOTO CONCEPTUAL</small><h3>${esc(data.practiceName)}</h3>
-     <p>Simulación sin cargos. Salida $300,000 MXN · Incremento $5,000 MXN.</p>
+     <p>Simulación sin cargos. Salida $300,000 MXN · Incremento $5,000 MXN. Cada puja en el último minuto añade 60 segundos.</p>
      ${shared?`<b data-time="${shared.id}"></b><div class="actions"><button class="gold" id="invite">Invitar por correo</button><button id="stop">Finalizar prueba</button></div>`:
      '<div class="actions"><button class="gold" id="start">Iniciar subasta de prueba</button></div>'}
     </details>`;
@@ -113,7 +113,7 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   <label>Condiciones de venta<textarea name="terms" required minlength="10" maxlength="2500" placeholder="Impuestos, entrega, vigencia y adjudicación">${esc(l?.terms)}</textarea></label>`:
   op==='history'?'<div id="history">Consultando…</div>':op==='cancel'?'<p>La venta se cerrará sin adjudicación. Se conservará el registro de las pujas.</p>':
   `<p>${esc(b.unit)}</p><p>Inicio ${date(l.starts)} · Cierre ${date(l.ends)}</p><p>${esc(l.terms)}</p>
-  ${op==='publish'?`<p>Salida ${mx(l.opening)} · Incremento ${mx(l.step)}</p><label><input type="checkbox" required> Verifiqué la unidad, la autorización de venta y las condiciones. Publicar en privado. El lote permanecerá oculto hasta que asigne invitaciones.</label>`:
+  ${op==='publish'?`<p>Salida ${mx(l.opening)} · Incremento ${mx(l.step)}</p><p>Garantía por transferencia · 5 % de salida (${mx(l.opening*5/100)}). Las pujas del último minuto añaden 60 segundos. El ganador paga la diferencia. Incluye plazos de pago y devolución en las condiciones.</p><label><input type="checkbox" required> Verifiqué la cuenta receptora, la unidad, la autorización de venta y las condiciones. Publicar en privado. El lote permanecerá oculto hasta que asigne invitaciones.</label>`:
   `<b data-time="${l.id}"></b><label>Oferta en MXN · mínimo ${mx(minimum(l))}<input type="number" name="amount" ${practice||b.practice?'value="'+minimum(l)+'"':''} min="${minimum(l)}" max="999999999" required inputmode="numeric"></label><label><input type="checkbox" required> ${practice||b.practice?'Entiendo que es una puja de prueba.':guest?'Soy el destinatario de la invitación y acepto las condiciones de la venta.':'Acepto las condiciones y autorizo compartir mi correo con administración para esta venta.'}</label>`}`}
   <p id="error" role="alert"></p><div class="actions"><button type="button" id="close">Volver</button>${op==='history'?'':`<button class="gold" id="offer">${op==='edit'?'Guardar borrador':op==='bid'?'Confirmar oferta':titles[op]}</button>`}</div></form>`;
   if(op==='bid'){

@@ -1,4 +1,4 @@
-import {access} from './correo.js';
+import {access} from './correo.js?v=puja1';
 const base='https://ljcfedyosstsnodrzcuy.supabase.co/functions/v1/rois-sales/';
 const $=s=>document.querySelector(s),query=new URLSearchParams(location.search);
 const role=location.pathname.startsWith('/app/')?'admin':location.pathname.startsWith('/coleccionistas/')?(query.get('modo')==='practica'?'practice':'guest'):'partner';
@@ -52,10 +52,12 @@ async function open(){
  gate.hidden=true;$('#session').hidden=false;host.hidden=false;host.textContent='Cargando…';
  const admin=role==='admin',view=query.get('vista')||'inicio';
  try{
+  if(role==='guest')return await (await import('./puja.js?v=1')).mount(host,auth);
   if(admin){
-   const {manage}=await import('./gestion.js?v=sala1');
+   const {manage}=await import('./gestion.js?v=puja1');
    if(view==='membresias'){location.replace('/app/?vista=gestion');return}
    if(await manage(host,view,auth))return;
+   if(view==='pagos')return await (await import('./puja.js?v=1')).finance(host,auth);
    if(view==='contenido'){
     const css=document.createElement('link');css.rel='stylesheet';css.href='/subastas/editorial.css?v=mobile1';document.head.append(css);
     host.id='content-web';
@@ -68,7 +70,7 @@ async function open(){
    await auth('panel',{});
    host.innerHTML='<main class="desk"><p class="tag">PROPIETARIO</p><h1>Colección privada</h1><section><h2>Atelier 01 · Edición única</h2><p>Estudio conceptual · Demostración sin valor comercial</p><img style="max-width:100%;width:720px" src="/subastas/atelier.webp" alt="Motocicleta conceptual"></section></main>';return
   }
-  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=sala1':'./coleccion.js?v=sala1');
+  const {mount}=await import(admin&&view==='invitaciones'?'./invitaciones.js?v=sala1':'./coleccion.js?v=puja1');
   await mount(host,{auth,exit},admin,role==='practice',role==='guest',()=>{const q=new URLSearchParams(location.search);q.set('vista','panel');q.delete('lote');location.search=q},id=>go('invitaciones',id),query.get('lote'));
  }catch(err){host.textContent='No se pudo cargar el panel. '+err.message}
 }

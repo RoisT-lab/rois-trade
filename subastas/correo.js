@@ -4,7 +4,7 @@ export function access({role,auth,invite,activated}){
  function show(mode,notice=''){
   const sending=mode==='email',pasting=mode==='paste';
   heading.textContent=practice?'Simulación individual de 15 minutos para coleccionistas invitados. Sin cargos.':
-    sending?'Usa el correo al que ROIS TRADE envió tu invitación.':'El acceso es personal y está limitado a la subasta de tu invitación.';
+    sending?'Usa el correo al que ROIS TRADE envió tu invitación.':'El acceso es personal y está limitado a las invitaciones de tu correo.';
   form.innerHTML='<h2>'+(sending?'Acceso por correo':pasting?'Pegar enlace':'Invitación privada')+'</h2>'+
    (sending?'<label>Correo electrónico<input name="email" type="email" autocomplete="email" maxlength="254" required></label>':
    pasting?'<label>Enlace del correo<input name="link" type="url" autocomplete="off" spellcheck="false" required></label>':
