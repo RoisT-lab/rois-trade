@@ -44,7 +44,11 @@ export function adminGate({auth,activated}){
    await toCanvas(form.querySelector('canvas'),data.uri,{width:228,margin:4});
    form.scrollIntoView({block:'start'});
   });
-  if(login){option('Primera vez · Configurar mi app',()=>show('begin'));option('Perdí mi teléfono',()=>show('restore'))}
+  if(login){option('Primera vez · Configurar mi app',()=>show('begin'));option('Perdí mi teléfono',()=>show('restore'));
+   const help=document.createElement('details');
+   help.innerHTML='<summary>Ayuda de acceso</summary>';
+   help.append(...form.querySelectorAll('button[type=button]'));form.append(help);
+  }
   else option('Volver al inicio de sesión',()=>show());
  }
  show();

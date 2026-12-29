@@ -10,24 +10,29 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
  .row strong{overflow-wrap:anywhere;font-size:16px}.row div{min-width:0}h2{margin:20px 0}
  .pin{font-size:clamp(22px,4vw,34px);letter-spacing:.12em;font-variant-numeric:tabular-nums}
  #output:not(:empty){background:#101b29;padding:20px;border-radius:3px;margin-top:12px}#output textarea{font-size:16px}
- </style><main><header><div><small>ACCESO PRIVADO</small><h1>Invitaciones</h1></div></header>
- <p>El lote permanece oculto para quienes no tengan una invitación. Cada persona seleccionada recibirá un enlace privado por correo.</p>
+ </style><link rel="stylesheet" href="/subastas/salas.css?v=1"><main class="invite"><header><div><small>ACCESO PRIVADO</small><h1>Invitaciones</h1></div></header>
+ <a id="back" href="?vista=subastas">← Subastas</a>
  <label>Subasta privada<select id="lot"></select></label><p id="info"></p>
- <form id="add"><label>Nuevo coleccionista<input name="contact" required type="email" maxlength="254" placeholder="nombre@ejemplo.com"></label><button>Guardar en directorio</button></form>
- <form id="assign" hidden><h2>Seleccionar coleccionistas</h2><div id="people"></div>
+ <details id="directory"><summary>+ Añadir coleccionista</summary><form id="add"><label>Nuevo coleccionista<input name="contact" required type="email" maxlength="254" placeholder="nombre@ejemplo.com"></label><button>Guardar en directorio</button></form></details>
+ <form id="assign" hidden><h2>¿A quién quieres invitar?</h2><div id="people"></div>
  <button class="gold">Enviar invitaciones</button></form>
  <p id="status" role="status"></p><div id="output"></div>
- <h2>Historial de acceso</h2><div id="list"></div></main>`;
+ <details><summary>Historial de acceso</summary><div id="list"></div></details></main>`;
  const el=s=>root.querySelector(s),select=el('#lot'),status=el('#status'),output=el('#output');
  const api=(op,data={})=>token.auth('sales',{op,...data});
  let busy=false,data;
  const mode=b=>b?'Ver y pujar':'Solo ver';
  function render(){
   const {contacts,items,lots,now}=data,id=select.value;
-  const list=items.filter(i=>!id||i.lot===id);
+  const list=items.filter(i=>!(id||selectedLot)||i.lot===(id||selectedLot));
   const available=contacts.filter(c=>!list.some(i=>!i.revoked&&i.contact===c));
+  select.parentElement.hidden=!lots.length;
+  const back=new URLSearchParams(location.search);back.set('vista','subastas');back.delete('lote');
+  el('#back').href='?'+back;
+  el('#back').textContent=id?'← Volver a subastas':'Ir a subastas →';
+  el('#directory').open=!contacts.length;
   el('#assign').hidden=!id||!available.length;
-  el('#info').textContent=!id?'Publica un lote privado o inicia una prueba para invitar.':!contacts.length?'Añade un correo al directorio. Guardarlo no concede acceso.':!available.length?'Todos los contactos tienen acceso. Para cambiar un permiso, revoca la invitación y crea otra.':'Marca los destinatarios y asigna un permiso a cada uno.';
+  el('#info').textContent=!id&&lots.length?'Selecciona la subasta para elegir a los invitados.':!id&&selectedLot?'Esta subasta ya no admite invitaciones.':!id?'Publica un lote privado o inicia una prueba para invitar.':!contacts.length?'Añade un correo al directorio. Guardarlo no concede acceso.':!available.length?'Todos los contactos tienen acceso. Para cambiar un permiso, revoca la invitación y crea otra.':'Elige quién puede ver o pujar. Recibirá un enlace por correo.';
   el('#people').innerHTML=available.map(c=>`<div class="row"><label style="overflow-wrap:anywhere"><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label><select style="max-width:180px" aria-label="Permiso de ${esc(c)}"><option value="view">Solo ver</option><option value="bid">Ver y pujar</option></select></div>`).join('');
   el('#list').innerHTML=list.map(i=>{
    const state=i.revoked?'Revocada':i.phase==='cancelled'?'Cancelada':i.ends<=now?'Vencida':i.last_used?'Activada':'Vigente';
@@ -48,8 +53,8 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
  async function load(){
   const old=select.value||selectedLot;
   data=await api('invitations');
-  if(selectedLot)data.lots=data.lots.filter(l=>l.id===selectedLot);
-  select.innerHTML=data.lots.map(l=>`<option value="${esc(l.id)}">${l.phase==='practice'?'Prueba':'Venta'} · ${esc(l.title)} · ${esc(l.unit)} · ${date(l.ends)}</option>`).join('');
+  data.lots=data.lots.filter(l=>l.ends>data.now&&l.phase!=='cancelled'&&(!selectedLot||l.id===selectedLot));
+  select.innerHTML=(data.lots.length>1?'<option value="">Elegir subasta</option>':'')+data.lots.map(l=>`<option value="${esc(l.id)}">${l.phase==='practice'?'Prueba':'Venta'} · ${esc(l.title)}${l.unit?" · "+esc(l.unit):""} · ${date(l.ends)}</option>`).join('');
   if(data.lots.some(l=>l.id===old))select.value=old;
   render()
  }

@@ -1,0 +1,25 @@
+main,dialog{--accent:#c7dfef;--line:#afcce033;color:#f7f6f1;background:#101d2a}
+main{margin:32px auto;max-width:1060px;background:none;padding:0;border:0;overflow-wrap:anywhere}
+main.invite{max-width:680px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(34px,5vw,52px)}
+header{padding-bottom:18px}
+main :is(button,input,select),main #filter select{border-radius:7px;min-height:46px;border-color:#425869;background:#0b1724;color:#eff4ff}
+main input[type=checkbox]{min-height:20px;width:20px;vertical-align:middle;accent-color:#c7dfef}
+main button.gold,main button[data-do=edit],main button.gold:hover{background:var(--accent);color:#08131f;border:0}
+article,main #assign,main #add,dialog{background:#101d2a;border:1px solid var(--line);border-radius:12px}
+#practice-tools details,.invite details{border-block:1px solid var(--line);margin:16px 0}
+summary,#back,.next{display:block;cursor:pointer;min-height:46px;padding:14px 0;color:var(--accent);text-decoration:none}
+summary{display:list-item}
+#practice-tools details[open]{padding-bottom:16px}
+.invite #assign,.invite #add{padding:18px;margin:12px 0}
+.invite .row>*{min-width:0}
+.invite #people label{display:flex;align-items:center;gap:8px;min-height:46px}
+#gallery .grid:has(article:only-child){grid-template-columns:1fr;max-width:710px;margin-inline:auto}
+@media(max-width:640px){
+ main{margin-top:22px}
+ .invite #people .row{align-items:stretch;flex-direction:column;gap:4px}
+ .invite #people .row select{max-width:none!important}
+ main input:not([type=checkbox]),main select{font-size:16px}
+}
+main small,main .summary span{color:#b7cfdf} main #back{border:none;background:none;color:var(--accent)}

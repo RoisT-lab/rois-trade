@@ -6,7 +6,7 @@ const minimum=l=>l.top?l.top+l.step:l.opening;
 export function mount(host,token,admin=false,practice=false,guest=false,openPanel,invite){
  const box=document.createElement('div');host.replaceChildren(box);
  const root=box.attachShadow({mode:'open'});
- root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=salon2"><main>
+ root.innerHTML=`<link rel="stylesheet" href="/subastas/coleccion.css?v=salon2"><link rel="stylesheet" href="/subastas/salas.css?v=1"><main>
  <header><div><small>${practice?'COLECCIONISTA · PRUEBA':'VENTA PRIVADA'}</small><h1>Galería privada</h1></div>
  <div class="actions">${admin?'<button id="panel">Panel privado</button>':''}<button id="refresh">Actualizar</button></div></header>
  <div id="filter"></div><div id="practice-tools"></div><p id="message" role="status">Consultando la colección…</p><div id="gallery"></div>
@@ -46,16 +46,17 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   }
   const shared=data.lots.find(l=>l.phase==='practice'&&phase(l)==='En puja');
   if(admin){
-   el('#panel').textContent='Gestionar activos';
+   el('#panel').textContent=scope?'Volver a la colección':'Socios y activos';
    el('#practice-tools').hidden=!!scope&&scope!=='original';
-   el('#practice-tools').innerHTML=`<section>
+   const tools=el('#practice-tools');
+   tools.innerHTML=`<details ${shared||tools.querySelector('details')?.open?'open':''}><summary>Subasta de prueba</summary>
      <small>SIMULACIÓN · MOTO CONCEPTUAL</small><h3>${esc(data.practiceName)}</h3>
-     <img alt="Motocicleta conceptual" src="/subastas/atelier.webp" style="display:block;width:100%;max-width:530px;margin-top:14px"><p>Salida $300,000 MXN · Incremento $5,000 MXN. Cada invitado puja con su propia llave en la misma sala.</p>
-     ${shared?`<b data-time="${shared.id}"></b><div class="actions"><button class="gold" id="invite">Generar invitaciones</button><button id="stop">Finalizar prueba</button></div>`:
+     <p>Simulación sin cargos. Salida $300,000 MXN · Incremento $5,000 MXN.</p>
+     ${shared?`<b data-time="${shared.id}"></b><div class="actions"><button class="gold" id="invite">Invitar por correo</button><button id="stop">Finalizar prueba</button></div>`:
      '<div class="actions"><button class="gold" id="start">Iniciar subasta de prueba</button></div>'}
-    </section>`;
+    </details>`;
    if(shared){
-    el("#practice-tools img").hidden=true;el("#practice-tools img").style.display="none";
+
     el('#invite').onclick=()=>invite(shared.id);
     el('#stop').onclick=()=>action('stopPractice',shared.detail,shared);
    }else el('#start').onclick=()=>action('startPractice',{name:data.practiceName});
@@ -65,8 +66,9 @@ export function mount(host,token,admin=false,practice=false,guest=false,openPane
   const items=lots.map(l=>({item:l.detail,l}));
   for(const item of data.catalog)if((!scope||item.collection===scope)&&!items.some(({l})=>l&&(admin?l.bike===item.bike&&(['En puja','Programada','Borrador'].includes(phase(l))):l.detail.photo===item.bike)))items.push({item});
   const active=lots.filter(l=>phase(l)==='En puja').length;
-  gallery.innerHTML=`<div class="summary"><h2>Colección privada</h2><span>${active} en puja · Horarios en tu zona local</span></div>
-  <p>${guest&&data.lots[0]?.detail.practice&&data.canBid?'Estás pujando con otros invitados. Simulación sin pagos ni compromiso de compra.':guest&&!data.canBid?'Invitación de consulta. Solo puedes ver este lote.':guest?'Invitación personal. Revisa las condiciones del lote antes de confirmar una oferta.':practice?'Simulación sin cobros. Elige Hacer oferta para pujar con dinero ficticio.':admin?'Prepara los lotes desde el inventario privado. Solo los lotes publicados aceptan ofertas durante el plazo indicado.':'Las piezas en exhibición son ilustrativas. Para pujar, elige un lote abierto y revisa sus condiciones.'}</p><div class="grid"></div>`;
+  gallery.innerHTML=`<div class="summary"><h2>${admin?'Inventario':'Tu selección'}</h2><span>${active} en puja · Horarios en tu zona local</span></div>
+  <p>${guest&&data.lots[0]?.detail.practice&&data.canBid?'Estás pujando con otros invitados. Simulación sin pagos ni compromiso de compra.':guest&&!data.canBid?'Invitación de consulta. Solo puedes ver este lote.':guest?'Invitación personal. Revisa las condiciones del lote antes de confirmar una oferta.':practice?'Simulación sin cobros. Elige Hacer oferta para pujar con dinero ficticio.':admin?'Prepara el lote y publícalo para invitar a coleccionistas.':'Las piezas en exhibición son ilustrativas. Para pujar, elige un lote abierto y revisa sus condiciones.'}</p><div class="grid"></div>`;
+  if(!items.length)el('.grid').innerHTML=admin?'<a class="next" href="/app/?vista=inmuebles">Cargar un activo →</a>':'<p>Sin lotes disponibles.</p>';
   items.forEach(({item:b,l},i)=>{
    const status=l?phase(l):'Exhibición',open=status==='En puja',scheduled=status==='Programada',draft=status==='Borrador';
    const card=document.createElement('article');

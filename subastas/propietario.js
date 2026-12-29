@@ -1,4 +1,4 @@
-import {image} from './socios.js?v=access1';
+import {image} from './socios.js?v=sala1';
 const $=s=>document.querySelector(s),key='rois.owner.session',endpoint='https://ljcfedyosstsnodrzcuy.supabase.co/functions/v1/rois-sales/owner';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const money=n=>'$'+Number(n).toLocaleString('es-MX')+' MXN';
@@ -49,8 +49,9 @@ async function dashboard(selected='',message=''){
  $('#gate').hidden=true;$('#session').hidden=false;host.hidden=false;
  host.innerHTML=`<main class="desk owner"><p class="tag">SOCIOS COMERCIALES</p><h1>${esc(data.name)}</h1>
  <p role="status" id="status"></p>
- <section><div class="line"><h2>Mis subastas</h2><button id="refresh">Actualizar</button></div><small id="stamp"></small><div id="lots"></div></section>
- <section class="registry"><h2>Mis colecciones</h2>
+ <nav class="jump" aria-label="Mi panel"><a href="#collections">Mis colecciones</a><a href="#sales">Mis subastas</a></nav>
+ <section id="sales"><div class="line"><h2>Mis subastas</h2><button id="refresh">Actualizar</button></div><small id="stamp"></small><div id="lots"></div></section>
+ <section id="collections" class="registry"><h2>Mis colecciones</h2>
  <details ${data.collections.length?'':'open'}><summary>+ Nueva colección</summary><form data-op="collectionAdd"><fieldset><label>Nombre de la colección<input name="name" required maxlength="100"></label><button>Crear colección</button></fieldset><p role="alert"></p></form></details>
  ${data.collections.length?`<label>Colección<select id="collection">${data.collections.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.title)+'</option>').join('')}</select></label>
  <div id="pieces"></div><details><summary>+ Cargar activo</summary>
@@ -63,6 +64,7 @@ async function dashboard(selected='',message=''){
  <label>Fotografía · JPG, PNG o WebP hasta 20 MB<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
  <button>Guardar activo</button></fieldset><p role="alert"></p></form></details>`:''}
  <p>ROIS TRADE revisa las piezas y gestiona la publicación de cada subasta.</p></section></main>`;
+ if(!data.lots.length||selected)$('#sales').before($('#collections'));
  $('#status').textContent=message;auctionList(data);
  const pick=$('#collection');
  if(pick){
