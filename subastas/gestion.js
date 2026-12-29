@@ -38,9 +38,9 @@ export async function manage(host,view,auth){
    try{await navigator.clipboard.writeText(url);requests.querySelector('#notice').textContent='Enlace copiado · '+b.closest('section').querySelector('h2').textContent}
    catch{requests.querySelector('#notice').textContent=url}
   });
-  const {directory}=await import('./socios.js?v=priv4');await directory(desk,auth,true);desk.after(requests);return true;
+  const {directory}=await import('./socios.js?v=access1');await directory(desk,auth,true);desk.after(requests);return true;
  }
- if(view==='panel'){const {directory}=await import('./socios.js?v=priv4');await directory(desk,auth);return true}
+ if(view==='panel'){const {directory}=await import('./socios.js?v=access1');await directory(desk,auth);return true}
  desk.innerHTML=title('ROIS TRADE · ADMINISTRACIÓN','Resumen operativo')+
  `<section class="activity"><div class="bar"><h2>Subastas privadas</h2><button id="reload">Actualizar</button></div><div id="counts" role="status"></div><div id="closing"></div></section><div class="routes">`+
  link('subastas','Lotes y pujas','Preparar lotes, publicar ventas o iniciar una prueba.')+

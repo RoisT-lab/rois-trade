@@ -1,6 +1,6 @@
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link=(partner,collection)=>'?'+new URLSearchParams({vista:'subastas',socio:partner,coleccion:collection});
-async function image(file){
+export async function image(file){
  if(!file.size||file.size>20000000||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('Selecciona una foto JPG, PNG o WebP de hasta 20 MB.');
  const bitmap=await createImageBitmap(file).catch(()=>{throw Error('No se pudo leer la fotografía.')});
  try{
@@ -34,7 +34,9 @@ export async function directory(desk,auth,assets=false){
   <section><h2>1. Propietario o socio</h2>
   <label>Titular seleccionado<select id="partner">${options(partners,pid)}</select></label>
   <p>${esc([partner.contact,partner.email].filter(Boolean).join(' · '))}</p>
-  ${form('partnerAdd','+ Nuevo socio',field('name','Nombre o alias privado',100)+field('contact','Persona de contacto',100)+field('email','Correo de contacto',254,'type="email" required')+'<p>El registro no crea una cuenta ni envía correos.</p>','Registrar socio')}
+  ${partner.email?`<p>Acceso · ${({sent:'Invitación enviada',used:'Activado',pending:'Envío pendiente',failed:'Envío sin confirmar',expired:'Enlace vencido'})[partner.invitation]||'Sin invitación'}</p>
+    <form data-op="partnerInvite"><button>${partner.invitation?'Reenviar invitación':'Enviar invitación'}</button><p role="alert"></p></form>`:''}
+  ${form('partnerAdd','+ Nuevo socio',field('name','Nombre o alias privado',100)+field('contact','Persona de contacto',100)+field('email','Correo de contacto',254,'type="email" required')+'<p>Al registrar al socio se enviará un enlace privado de un solo uso a este correo. Verifica la dirección antes de guardar.</p>','Registrar socio y enviar invitación')}
 </section>
   <section><h2>2. Colecciones de ${esc(partner.name)}</h2>
   ${cid?`<label>Colección seleccionada<select id="collection">${options(list,cid)}</select></label>`:'<p>Crea la primera colección para cargar piezas.</p>'}
@@ -65,6 +67,7 @@ export async function directory(desk,auth,assets=false){
   desk.querySelectorAll('form').forEach(f=>f.onsubmit=async e=>{
    e.preventDefault();
    const op=f.dataset.op,msg=f.querySelector('[role=alert]'),data=Object.fromEntries(new FormData(f));
+   if(op==='partnerInvite'&&!confirm('¿Enviar un nuevo enlace a '+partner.email+'? El enlace anterior dejará de funcionar.'))return;
    if(f.querySelector('button').disabled)return;
    desk.querySelectorAll('button,select').forEach(b=>b.disabled=true);msg.textContent='Guardando…';
    let saved=false;
@@ -73,7 +76,9 @@ export async function directory(desk,auth,assets=false){
     const result=await api(op,{...data,partner:pid,collection:cid});saved=true;
     if(op==='partnerAdd'){pid=result.id;cid=null}
     if(op==='collectionAdd')cid=result.id;
-    await render(({partnerAdd:'Socio registrado',collectionAdd:'Colección creada',pieceAdd:'Pieza guardada'})[op]+': '+data.name);
+    if(op==='partnerAdd'||op==='partnerInvite'){
+     await render((op==='partnerAdd'?'Socio registrado. ':'')+(result.sent?'Invitación aceptada para envío.':'Envío sin confirmar. Revisa la dirección e intenta reenviar la invitación.'));
+    }else await render(({collectionAdd:'Colección creada',pieceAdd:'Pieza guardada'})[op]+': '+data.name);
     desk.scrollIntoView({block:'start'});
    }catch(err){msg.textContent=saved?'Guardado. Recarga para consultar los cambios.':err.message;desk.querySelectorAll('button,select').forEach(b=>b.disabled=false)}
   });

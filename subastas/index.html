@@ -2,15 +2,29 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
 <link rel="icon" href="/assets/rois-trade-institutional-20260913.png"><script>if(new URLSearchParams(location.search).get("acceso")!=="socios")location.replace("/coleccionistas/"+location.hash)</script><title>Socios · ROIS TRADE</title><link rel="stylesheet" href="/subastas/sala.css?v=azul">
-<link rel="stylesheet" href="/subastas/llaves.css"><script src="/subastas/webauthn.js"></script><script type="module" src="/subastas/app.js?v=priv4"></script><meta name="theme-color" content="#080c13"><link rel="stylesheet" href="/subastas/movil.css?v=1"><link rel="stylesheet" href="/subastas/gestion.css"><link rel="stylesheet" href="/subastas/salon-app.css?v=2"></head>
+<script type="module" src="/subastas/propietario.js"></script><meta name="theme-color" content="#080c13"><link rel="stylesheet" href="/subastas/movil.css?v=1"><link rel="stylesheet" href="/subastas/gestion.css"><link rel="stylesheet" href="/subastas/salon-app.css?v=2"><style>
+#workspace .owner{max-width:960px;margin:auto;overflow-wrap:anywhere}
+.owner section,.owner input,.owner textarea,.owner select,.owner form,.owner fieldset{min-width:0;max-width:100%;box-sizing:border-box}
+.owner fieldset{border:none;margin:0;padding:0;display:grid;gap:14px}
+.owner label{display:grid;gap:6px}.owner :is(input,select,textarea){width:100%;font-size:16px}
+.owner :is(button,summary){min-height:46px;cursor:pointer}.owner summary{padding:13px 0}
+.owner article{padding:18px 0;border-top:1px solid var(--rule)}
+.owner .phase{color:var(--brass);font-size:.85rem}.owner h3{margin:6px 0;font-size:1.12rem}
+.owner .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.owner .split b{display:block;font-size:1.15rem;font-weight:500}
+.owner small,.owner time{color:#bcc5d3}.owner time{display:block;margin-top:12px}
+.owner .line{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.owner .line button{padding:9px 14px}.owner #lots{margin-top:16px}
+.owner [role=status]:empty{display:none}
+@media(max-width:550px){.owner .split{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.owner section{padding:16px}.owner h2{font-size:1.55rem}}
+</style></head>
 <body>
 <header><a href="/"><img src="/assets/rois-trade-institutional-20260913.png" alt="ROIS TRADE"></a>
 <div id="session" hidden><button id="logout">Cerrar sesión</button></div></header>
 <main id="gate">
 <section><p class="tag">ROIS TRADE &nbsp; / &nbsp; SOCIOS COMERCIALES</p>
-<h1 id="title">Subastas privadas</h1><p id="hint"></p>
+<h1 id="title">Panel de socios</h1><p id="hint"></p>
 
 </section>
 <form id="form" autocomplete="off">Preparando acceso…</form></main>
-<nav id="menu" hidden aria-label="Administración"><a data-tab="subastas" href="/administracion/subastas/">Subastas</a><a data-tab="invitaciones" href="/administracion/subastas/?vista=invitaciones">Invitaciones</a><a data-tab="panel" href="/administracion/subastas/?vista=panel">Panel de socios</a><a data-tab="contenido" href="/administracion/subastas/?vista=contenido">Contenido</a><a data-tab="resumen" href="/administracion/">Administración general</a></nav>
 <div id="workspace" hidden></div></body></html>
