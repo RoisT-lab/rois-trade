@@ -32,12 +32,12 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
   el('#back').textContent=id?'← Volver a subastas':'Ir a subastas →';
   el('#directory').open=!contacts.length;
   el('#assign').hidden=!id||!available.length;
-  el('#info').textContent=!id&&lots.length?'Selecciona la subasta para elegir a los invitados.':!id&&selectedLot?'Esta subasta ya no admite invitaciones.':!id?'Publica un lote privado o inicia una prueba para invitar.':!contacts.length?'Añade un correo al directorio. Guardarlo no concede acceso.':!available.length?'Todos los contactos tienen acceso. Para cambiar un permiso, revoca la invitación y crea otra.':'Elige quién puede ver o pujar. Recibirá un enlace por correo.';
+  el('#info').textContent=!id&&lots.length?'Selecciona la subasta para elegir a los invitados.':!id&&selectedLot?'Esta subasta ya no admite invitaciones.':!id?'Publica un lote privado o inicia una prueba para invitar.':!contacts.length?'Añade un correo al directorio. Guardarlo no concede acceso.':!available.length?'Todos los contactos tienen acceso. Para cambiar un permiso, revoca la invitación y crea otra.':'Elige quién puede ver o pujar. Recibirá una invitación al lote. Debe entrar con su cuenta de coleccionista.';
   el('#people').innerHTML=available.map(c=>`<div class="row"><label style="overflow-wrap:anywhere"><input type="checkbox" value="${esc(c)}"> ${esc(c)}</label><select style="max-width:180px" aria-label="Permiso de ${esc(c)}"><option value="view">Solo ver</option><option value="bid">Ver y pujar</option></select></div>`).join('');
   el('#list').innerHTML=list.map(i=>{
    const state=i.revoked?'Revocada':i.phase==='cancelled'?'Cancelada':i.ends<=now?'Vencida':i.last_used?'Activada':'Vigente';
    return `<div class="row"><div><small>${state} · ${mode(i.can_bid)}</small><strong style="display:block">${esc(i.contact)}</strong><p>${esc(i.title)} · Cierre ${date(i.ends)}</p></div>
-    <small>${({sent:'Correo aceptado para envío',pending:'Envío pendiente',failed:'Envío sin confirmar',used:'Enlace utilizado',expired:'Enlace vencido'})[i.delivery]||''}</small>
+    <small>${({sent:'Correo aceptado para envío',pending:'Envío pendiente',failed:'Envío sin confirmar',used:'Enlace utilizado',expired:'Invitación vencida'})[i.delivery]||''}</small>
     ${!i.revoked&&i.phase!=='cancelled'&&i.ends>now?'<div class="actions"><button data-send="'+esc(i.id)+'">Reenviar correo</button><button data-id="'+esc(i.id)+'">Revocar</button></div>':''}</div>`;
   }).join('')||'<p>Sin invitaciones.</p>';
   el('#list').querySelectorAll('button').forEach(b=>b.onclick=()=>{

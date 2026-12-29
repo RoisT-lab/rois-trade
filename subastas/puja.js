@@ -68,7 +68,7 @@ export async function mount(host,auth){
   const chosen=lots.find(l=>l.id===focus)||lots[0];
   const cards=filtered.map(l=>`<button class="card" data-op="open" data-id="${esc(l.id)}"><img data-photo alt=""><span><small>${l.phase==='practice'?'Prueba · ':''}${phase(l)}</small><h2>${esc(l.name)}</h2>${price(l)} · ${l.total} pujas ${l.mine?'<p>Tu oferta · '+money(l.mine)+'</p>':''}</span></button>`).join('');
   main.innerHTML=`<header><h2>${tab?tabs[tab]:'ROIS Puja'}</h2>${button('refresh','Actualizar')}</header>
-  ${tab===4?`<section><h2>Avisos privados</h2><p>Ofertas superadas, cierres, pagos y apertura de favoritos. En iPhone, activa los avisos desde la app instalada.</p>${button('push','Activar avisos')}${button('off','Desactivar')}<h2>Transferencias</h2>${lots.flatMap(l=>l.payments.map(a=>`<p>${esc(l.name)} · ${a.kind==='balance'?'Saldo':'Garantía'} · ${money(a.cents/100)} · ${states[a.state]}<br>${esc(a.trace)} ${esc(a.returned)}</p>`)).join('')||'<p>Sin movimientos.</p>'}</section>`:!tab&&chosen?room(chosen)+(lots.length>1?button('explore','Ver todas mis invitaciones →'):''):cards||'<p>Sin lotes en esta vista.</p>'}
+  ${tab===4?`<section><h2>Avisos privados</h2><p>Ofertas superadas, cierres, pagos y apertura de favoritos. En iPhone, activa los avisos desde la app instalada.</p>${button('push','Activar avisos')}${button('off','Desactivar')}<h2>Transferencias</h2>${lots.flatMap(l=>l.payments.map(a=>`<p>${esc(l.name)} · ${a.kind==='balance'?'Saldo':'Garantía'} · ${money(a.cents/100)} · ${states[a.state]}<br>${esc(a.trace)} ${esc(a.returned)}</p>`)).join('')||'<p>Sin movimientos.</p>'}</section>`:!tab&&chosen?room(chosen)+(lots.length>1?button('explore','Ver todas mis invitaciones →'):''):cards||(!tab?'<section><small>Cuenta activa</small><h2>Tu sala privada</h2><p>Cuando recibas una invitación, la subasta aparecerá aquí. Puedes activar los avisos desde Perfil.</p>'+button('practice','Practicar sin cargos')+'</section>':'<p>Sin lotes en esta vista.</p>')}
   <nav>${tabs.map((t,i)=>`<button data-op="tab" data-tab="${i}" aria-current="${tab===i}"><svg viewBox="0 0 24 24"><path d="${['M3 11L12 3 21 11V21H15V14H9V21H3Z','M16 16L22 22 M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10','M3 21L13 11 M8 6L13 1 22 10 17 15Z M14 21H22','M12 2L15 9 22 10 17 15 18 22 12 18 6 22 7 15 2 10 9 9Z','M3 21Q3 13 12 13T21 21 M12 3A4 4 0 1 0 12 11A4 4 0 1 0 12 3'][i]}"/></svg>${t}</button>`).join('')}</nav>`;
   for(const img of main.querySelectorAll('[data-photo]')){
    const id=img.closest('[data-id]').dataset.id;
@@ -81,7 +81,10 @@ export async function mount(host,auth){
   const seq=++round;reading=true;
   try{
    const data=await api('list');if(seq!==round)return;
-   delta=data.now-Date.now();focus??=data.focus;
+   delta=data.now-Date.now();if(!lots.length){
+    const requested=new URLSearchParams(location.search).get('lote');
+    focus=data.lots.some(l=>l.id===requested)?requested:data.focus;
+   }else if(!data.lots.some(l=>l.id===focus))focus=data.focus;
    const next=JSON.stringify([data.lots,data.lots.map(phase)]);
    if(!force&&next===last)return;
    if(!force&&dialog.open)return;
@@ -101,6 +104,7 @@ export async function mount(host,auth){
     tab=op==='open'?0:op==='explore'?1:Number(b.dataset.tab);if(op==='open')focus=b.dataset.id;
     draw();window.scrollTo(0,0);return;
    }
+   if(op==='practice'){location.href='/coleccionistas/?modo=practica';return}
    if(op==='copy'){await navigator.clipboard.writeText(l.clabe);return say('CLABE copiada')}
    if(['push','off'].includes(op)){
     if(!('PushManager'in window)||!navigator.serviceWorker||!window.Notification)throw Error('Abre ROIS Puja desde la pantalla de inicio.');
