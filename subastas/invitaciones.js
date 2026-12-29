@@ -11,11 +11,11 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
  .pin{font-size:clamp(22px,4vw,34px);letter-spacing:.12em;font-variant-numeric:tabular-nums}
  #output:not(:empty){background:#101b29;padding:20px;border-radius:3px;margin-top:12px}#output textarea{font-size:16px}
  </style><main><header><div><small>ACCESO PRIVADO</small><h1>Invitaciones</h1></div></header>
- <p>El lote permanece oculto para quienes no tengan una invitación. Comparte cada enlace únicamente con su destinatario.</p>
+ <p>El lote permanece oculto para quienes no tengan una invitación. Cada persona seleccionada recibirá un enlace privado por correo.</p>
  <label>Subasta privada<select id="lot"></select></label><p id="info"></p>
  <form id="add"><label>Nuevo coleccionista<input name="contact" required type="email" maxlength="254" placeholder="nombre@ejemplo.com"></label><button>Guardar en directorio</button></form>
  <form id="assign" hidden><h2>Seleccionar coleccionistas</h2><div id="people"></div>
- <button class="gold">Crear invitaciones</button></form>
+ <button class="gold">Enviar invitaciones</button></form>
  <p id="status" role="status"></p><div id="output"></div>
  <h2>Historial de acceso</h2><div id="list"></div></main>`;
  const el=s=>root.querySelector(s),select=el('#lot'),status=el('#status'),output=el('#output');
@@ -32,9 +32,15 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
   el('#list').innerHTML=list.map(i=>{
    const state=i.revoked?'Revocada':i.phase==='cancelled'?'Cancelada':i.ends<=now?'Vencida':i.last_used?'Activada':'Vigente';
    return `<div class="row"><div><small>${state} · ${mode(i.can_bid)}</small><strong style="display:block">${esc(i.contact)}</strong><p>${esc(i.title)} · Cierre ${date(i.ends)}</p></div>
-    ${!i.revoked&&i.phase!=='cancelled'&&i.ends>now?'<button data-id="'+esc(i.id)+'">Revocar</button>':''}</div>`;
+    <small>${({sent:'Correo aceptado para envío',pending:'Envío pendiente',failed:'Envío sin confirmar',used:'Enlace utilizado',expired:'Enlace vencido'})[i.delivery]||''}</small>
+    ${!i.revoked&&i.phase!=='cancelled'&&i.ends>now?'<div class="actions"><button data-send="'+esc(i.id)+'">Reenviar correo</button><button data-id="'+esc(i.id)+'">Revocar</button></div>':''}</div>`;
   }).join('')||'<p>Sin invitaciones.</p>';
   el('#list').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+   if(b.dataset.send)return run(async()=>{
+    const result=await api('resendInvite',{id:b.dataset.send});
+    status.textContent=result.sent?'Correo aceptado para envío.':'Envío sin confirmar. Puedes reintentarlo.';
+    await load();
+   });
    if(!b.dataset.confirm){b.dataset.confirm='yes';b.textContent='Confirmar revocación';return}
    run(async()=>{await api('revoke',{id:b.dataset.id});output.querySelectorAll('section').forEach(s=>{if(s.dataset.id===b.dataset.id)s.remove()});status.textContent='Acceso revocado. Se conservan las pujas anteriores.';await load()})
   })
@@ -57,16 +63,6 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
    await api('collectorAdd',{contact:el('[name=contact]').value.trim()});el('#add').reset();await load();status.textContent='Guardado en el directorio. Sin cambios de acceso.'
   })
  };
- function show(result,contact,canBid,practice){
-  const box=document.createElement('section');box.dataset.id=result.id;
-  box.innerHTML=`<strong style="overflow-wrap:anywhere">${esc(contact)} · ${mode(canBid)}</strong><textarea readonly aria-label="Invitación"></textarea><div class="actions"><button>Copiar invitación</button><button>Ocultar</button></div>`;
-  const note=box.querySelector('textarea'),[copy,hide]=box.querySelectorAll('button');
-  note.value='ROIS TRADE · '+(practice?'Simulación sin cobros':'Subasta privada')+' · '+mode(canBid)+'. Activa tu llave personal. No reenvíes el enlace.\n'+location.origin+'/coleccionistas/#activar='+result.activation;
-  copy.onclick=async()=>{try{await navigator.clipboard.writeText(note.value);copy.textContent='Copiada'}catch{note.select();status.textContent='Copia el texto seleccionado.'}};
-  hide.onclick=()=>box.remove();
-  if(navigator.share){const share=document.createElement('button');share.textContent='Compartir';share.onclick=()=>navigator.share({text:note.value}).catch(()=>{});copy.before(share)}
-  output.append(box)
- }
  el('#assign').onsubmit=e=>{
   e.preventDefault();
   const id=select.value,practice=data.lots.find(l=>l.id===id)?.phase==='practice';
@@ -75,9 +71,12 @@ export async function mount(host,token,_admin,_practice,_guest,_panel,_invite,se
   run(async()=>{
    const errors=[];
    for(const {contact,canBid} of chosen){
-    try{show(await api('invite',{id,contact,canBid,practice}),contact,canBid,practice)}catch(e){errors.push(contact+' · '+e.message)}
+    try{
+     const result=await api('invite',{id,contact,canBid,practice});
+     if(!result.sent)errors.push(contact+' · Envío sin confirmar. Reintenta desde el historial.');
+    }catch(e){errors.push(contact+' · '+e.message)}
    }
-   status.textContent='Invitaciones creadas · '+(chosen.length-errors.length)+'. No se enviaron correos. Guarda los enlaces antes de salir. '+errors.join(' ');
+   status.textContent='Correos aceptados para envío · '+(chosen.length-errors.length)+' de '+chosen.length+'. '+errors.join(' ');
    await load()
   })
  };
